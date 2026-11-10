@@ -4,7 +4,7 @@ ${name}
 %endfor
 %endif
 %for i in list:
-%if i.name == "Swimming_hall":
+%if getattr(i, "pools", None):
 ${i.name.replace(" ", "")}_DataBase
 %endif
 %if addition != None:

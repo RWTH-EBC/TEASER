@@ -195,20 +195,22 @@ def export_multizone(
 
                 out_file.close()
 
-            if zone.name == "Swimming_hall" and getattr(zone, "pools", None):
-                pool_db_path = os.path.join(zone_path, "Swimming_hall_DataBase")
+            if zone.pools:
+                pool_db_name = zone.name + "_DataBase"
+                pool_db_path = os.path.join(zone_path, pool_db_name)
                 utilities.create_path(pool_db_path)
                 _help_package(
                     path=pool_db_path,
-                    name="Swimming_hall_DataBase",
+                    name=pool_db_name,
                     within=prj.name + "." + bldg.name + "." + bldg.name + "_DataBase",
                 )
                 pool_record_names = []
                 for pool in zone.pools:
-                    record_name = "Swimming_hall_" + pool.name
+                    record_name = zone.name + "_" + pool.name
                     pool_record_names.append(record_name)
                     with open(os.path.join(pool_db_path, record_name + ".mo"), 'w') as pool_file:
-                        pool_file.write(template_pool.render_unicode(zone=zone, pool=pool))
+                        pool_file.write(template_pool.render_unicode(
+                            zone=zone, pool=pool, record_name=record_name))
                         pool_file.close()
                 with open(os.path.join(pool_db_path, "package.order"), 'w') as order_file:
                     order_file.write("\n".join(pool_record_names) + "\n")
