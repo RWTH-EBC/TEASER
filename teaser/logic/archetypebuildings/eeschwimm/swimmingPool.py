@@ -600,7 +600,6 @@ class SwimmingFacility(NonResidential):
         for zone in self.thermal_zones:
             if zone.name == "Swimming_hall":
                 # Calculate swimming pools in swimming hall
-                zone.nPools = len(self.basic_pools_dict)
                 for key, value in self.basic_pools_dict.items():
                     pool = Pool(zone)
                     pool.name = key
