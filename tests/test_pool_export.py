@@ -1,8 +1,7 @@
-"""Export of pool records for thermal zones with arbitrary names.
+"""
+Created November 2026
 
-Every zone with pools gets its own ``<Zone>_DataBase`` package holding one
-record per pool, and the Multizone model takes ``use_pools``, ``nPools`` and
-``poolParam`` from each zone's own pools.
+@author: TEASER Development Team
 """
 
 import os
@@ -10,10 +9,17 @@ import re
 
 import pytest
 
+from teaser.data.output import modelica_output
 from teaser.project import Project
 
 PRJ_NAME = "PoolExportTest"
 BLDG_NAME = "SwimmingFacility"
+# Pool record expected for each renamed zone; the space in the pool name
+# "Teaching pool" must not reach the Modelica name
+RECORDS = {
+    "Swimmer_area": "Swimmer_area_Swimmer_pool",
+    "Teaching_pool_hall": "Teaching_pool_hall_Teachingpool",
+}
 
 
 def _array_entries(text, name):
@@ -37,7 +43,7 @@ def _array_entries(text, name):
         else:
             entry += char
     entries.append(entry.strip())
-    return [re.sub(r"\s+", "", e) for e in entries]
+    return [re.sub(r"\s+", "", entry) for entry in entries]
 
 
 @pytest.fixture(scope="module")
@@ -64,7 +70,8 @@ def exported_project(tmp_path_factory):
     second.name = "Teaching_pool_hall"
     moved = hall.pools.pop()
     moved.parent = second
-    moved.name = "Teaching_pool"
+    moved.name = "Teaching pool"
+    hall.pools[0].name = "Swimmer_pool"
 
     prj.used_library_calc = "AixLib"
     prj.number_of_elements_calc = 4
@@ -79,87 +86,97 @@ def _db_path(prj_path):
     return os.path.join(prj_path, BLDG_NAME, BLDG_NAME + "_DataBase")
 
 
-def test_each_pool_zone_has_its_own_package(exported_project):
-    """Each pool zone gets a <Zone>_DataBase package with its records."""
-    bldg, prj_path = exported_project
-    db = _db_path(prj_path)
-    for zone in bldg.thermal_zones[:2]:
-        (pool,) = zone.pools
-        pool_db = os.path.join(db, zone.name + "_DataBase")
-        record = zone.name + "_" + pool.name
+class Test_pool_export(object):
+    """Unit Tests for the export of pool records"""
 
-        assert sorted(os.listdir(pool_db)) == sorted(
-            ["package.mo", "package.order", record + ".mo"])
+    def test_each_pool_zone_has_its_own_package(self, exported_project):
+        """Each pool zone gets a <Zone>_DataBase package with its record."""
+        _, prj_path = exported_project
+        db = _db_path(prj_path)
+        for zone_name, record in RECORDS.items():
+            pool_db = os.path.join(db, zone_name + "_DataBase")
 
-        with open(os.path.join(pool_db, "package.mo")) as f:
-            package = f.read()
-        assert "within {}.{}.{}_DataBase;".format(
-            PRJ_NAME, BLDG_NAME, BLDG_NAME) in package
-        assert "package {}_DataBase".format(zone.name) in package
+            assert sorted(os.listdir(pool_db)) == sorted(
+                ["package.mo", "package.order", record + ".mo"])
 
-        with open(os.path.join(pool_db, "package.order")) as f:
-            assert f.read().split() == [record]
+            with open(os.path.join(pool_db, "package.mo")) as f:
+                package = f.read()
+            assert "within {}.{}.{}_DataBase;".format(
+                PRJ_NAME, BLDG_NAME, BLDG_NAME) in package
+            assert "package {}_DataBase".format(zone_name) in package
 
-        with open(os.path.join(pool_db, record + ".mo")) as f:
-            text = f.read()
-        assert "within {}.{}.{}_DataBase.{}_DataBase;".format(
-            PRJ_NAME, BLDG_NAME, BLDG_NAME, zone.name) in text
-        assert re.search(r"^record {} ".format(record), text, re.M)
-        assert text.rstrip().endswith("end {};".format(record))
+            with open(os.path.join(pool_db, "package.order")) as f:
+                assert f.read().split() == [record]
 
+            with open(os.path.join(pool_db, record + ".mo")) as f:
+                text = f.read()
+            assert "within {}.{}.{}_DataBase.{}_DataBase;".format(
+                PRJ_NAME, BLDG_NAME, BLDG_NAME, zone_name) in text
+            assert re.search(r"^record {} ".format(record), text, re.M)
+            assert text.rstrip().endswith("end {};".format(record))
 
-def test_zone_package_order_lists_pool_packages(exported_project):
-    """The zone database lists each pool package before its zone record."""
-    bldg, prj_path = exported_project
-    with open(os.path.join(_db_path(prj_path), "package.order")) as f:
-        order = f.read().split()
+    def test_zone_package_order_lists_pool_packages(self, exported_project):
+        """The zone database lists each pool package before its zone record."""
+        bldg, prj_path = exported_project
+        with open(os.path.join(_db_path(prj_path), "package.order")) as f:
+            order = f.read().split()
 
-    expected = []
-    for zone in bldg.thermal_zones:
-        if zone.pools:
-            expected.append(zone.name + "_DataBase")
-        expected.append(BLDG_NAME + "_" + zone.name)
-    assert order == expected
+        expected = []
+        for zone in bldg.thermal_zones:
+            if zone.name in RECORDS:
+                expected.append(zone.name + "_DataBase")
+            expected.append(BLDG_NAME + "_" + zone.name)
+        assert order == expected
 
+    def test_package_order_without_pool_packages(
+            self, exported_project, tmp_path):
+        """Exports that create no pool packages do not list them."""
+        bldg, _ = exported_project
+        modelica_output.create_package_order(
+            path=str(tmp_path),
+            package_list=bldg.thermal_zones,
+            addition=BLDG_NAME + "_")
+        with open(os.path.join(str(tmp_path), "package.order")) as f:
+            order = f.read().split()
 
-def test_zones_without_pools_have_no_pool_package(exported_project):
-    """Zones without pools get no pool package."""
-    bldg, prj_path = exported_project
-    entries = os.listdir(_db_path(prj_path))
-    for zone in bldg.thermal_zones[2:]:
-        assert not zone.pools
-        assert zone.name + "_DataBase" not in entries
+        assert order == [BLDG_NAME + "_" + z.name for z in bldg.thermal_zones]
 
+    def test_zones_without_pools_have_no_pool_package(self, exported_project):
+        """Zones without pools get no pool package."""
+        bldg, prj_path = exported_project
+        entries = os.listdir(_db_path(prj_path))
+        for zone in bldg.thermal_zones[2:]:
+            assert not zone.pools
+            assert zone.name + "_DataBase" not in entries
 
-def test_multizone_parameters_follow_each_zones_pools(exported_project):
-    """use_pools, nPools and poolParam come from each zone's own pools."""
-    bldg, prj_path = exported_project
-    with open(os.path.join(prj_path, BLDG_NAME, BLDG_NAME + ".mo")) as f:
-        model = f.read()
+    def test_multizone_parameters_follow_each_zones_pools(
+            self, exported_project):
+        """use_pools, nPools and poolParam come from each zone's own pools."""
+        bldg, prj_path = exported_project
+        with open(os.path.join(prj_path, BLDG_NAME, BLDG_NAME + ".mo")) as f:
+            model = f.read()
 
-    zones = bldg.thermal_zones
-    assert _array_entries(model, "use_pools") == [
-        "true" if z.pools else "false" for z in zones]
-    assert _array_entries(model, "nPools") == [
-        str(len(z.pools)) if z.pools else "1" for z in zones]
+        zones = bldg.thermal_zones
+        assert _array_entries(model, "use_pools") == [
+            "true" if z.name in RECORDS else "false" for z in zones]
+        assert _array_entries(model, "nPools") == ["1" for z in zones]
 
-    pool_param = _array_entries(model, "poolParam")
-    for zone, entry in zip(zones, pool_param):
-        if zone.pools:
-            (pool,) = zone.pools
-            assert entry == "{{{}_DataBase.{}_DataBase.{}_{}()}}".format(
-                BLDG_NAME, zone.name, zone.name, pool.name)
-        else:
-            assert entry == "{AixLib.DataBase.Pools.IndoorSwimmingPoolDummy()}"
+        pool_param = _array_entries(model, "poolParam")
+        for zone, entry in zip(zones, pool_param):
+            if zone.name in RECORDS:
+                assert entry == "{{{}_DataBase.{}_DataBase.{}()}}".format(
+                    BLDG_NAME, zone.name, RECORDS[zone.name])
+            else:
+                assert entry == \
+                    "{AixLib.DataBase.Pools.IndoorSwimmingPoolDummy()}"
 
-    assert len(_array_entries(model, "poolWallParam")) == len(zones)
+        assert len(_array_entries(model, "poolWallParam")) == len(zones)
 
-
-def test_no_hard_coded_hall_name_in_export(exported_project):
-    """No exported file refers to the old fixed zone name."""
-    _, prj_path = exported_project
-    for root, _, files in os.walk(prj_path):
-        for name in files:
-            if name.endswith((".mo", ".order")):
-                with open(os.path.join(root, name)) as f:
-                    assert "Swimming_hall" not in f.read(), name
+    def test_no_hard_coded_hall_name_in_export(self, exported_project):
+        """No exported file refers to the old fixed zone name."""
+        _, prj_path = exported_project
+        for root, _, files in os.walk(prj_path):
+            for name in files:
+                if name.endswith((".mo", ".order")):
+                    with open(os.path.join(root, name)) as f:
+                        assert "Swimming_hall" not in f.read(), name
