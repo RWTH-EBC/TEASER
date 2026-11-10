@@ -73,3 +73,27 @@ class Test_examples(object):
         from teaser.examples import e11_export_besmod_models as e11
 
         prj = e11.example_export_besmod()
+
+    def test_e12_example_generate_basic_swimming_pool(self):
+        """Tests the executability of example 12"""
+        from teaser.examples import e12_generate_basic_swimming_pool as e12
+
+        path = e12.generate_basic_swimmingPool()
+
+        # The hall's pool records keep their names and location
+        pool_db = os.path.join(
+            path, "SwimmingFacility", "SwimmingFacility_DataBase",
+            "Swimming_hall_DataBase")
+        assert sorted(os.listdir(pool_db)) == [
+            "Swimming_hall_Nonswimmer_pool.mo",
+            "Swimming_hall_Swimmer_pool.mo",
+            "package.mo",
+            "package.order"]
+
+    def test_e13_example_generate_advanced_swimming_pool(self, monkeypatch):
+        """Tests the executability of example 13"""
+        from teaser.examples import e13_generate_advanced_swimming_pool as e13
+
+        # e13 reads its Excel database relative to the working directory
+        monkeypatch.chdir(os.path.dirname(e13.__file__))
+        path = e13.generate_advanced_swimmingPool()
