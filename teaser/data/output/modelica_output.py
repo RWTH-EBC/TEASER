@@ -36,7 +36,8 @@ def create_package(path, name, uses=None, within=None):
         out_file.close()
 
 
-def create_package_order(path, package_list, addition=None, extra=None):
+def create_package_order(
+        path, package_list, addition=None, extra=None, pool_package=None):
     """creates a package.order file
 
     private function, do not call
@@ -54,6 +55,10 @@ def create_package_order(path, package_list, addition=None, extra=None):
     extra : [string]
         list of extra packages or models not contained in package_list can be
         specified
+    pool_package : function
+        if given, every thermal zone with pools in package_list is preceded
+        by the package of its pool records, named pool_package(zone). Only
+        exports that create these packages should pass it.
 
     """
 
@@ -62,7 +67,8 @@ def create_package_order(path, package_list, addition=None, extra=None):
     with open(path + "/" + "package" + ".order", 'w') as out_file:
 
         out_file.write(order_template.render_unicode
-                       (list=package_list, addition=addition, extra=extra))
+                       (list=package_list, addition=addition, extra=extra,
+                        pool_package=pool_package))
         out_file.close()
 
 

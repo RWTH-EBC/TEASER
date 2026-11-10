@@ -4,8 +4,8 @@ ${name}
 %endfor
 %endif
 %for i in list:
-%if getattr(i, "pools", None):
-${i.name.replace(" ", "")}_DataBase
+%if pool_package is not None and i.pools:
+${pool_package(i)}
 %endif
 %if addition != None:
 ${addition}${i.name.replace(" ", "")}
