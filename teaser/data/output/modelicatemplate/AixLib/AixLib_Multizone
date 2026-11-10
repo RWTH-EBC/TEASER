@@ -65,17 +65,17 @@ AixLib.ThermalZones.ReducedOrder.Multizone.MultizoneEquipped multizone(
     % if bldg.type_of_building == "SwimmingFacility":
         use_pools={
         %for zone in bldg.thermal_zones:
-        ${'true' if zone.name == "Swimming_hall" else 'false'}${',' if not loop.last else ''}
+        ${'true' if zone.pools else 'false'}${',' if not loop.last else ''}
         %endfor
         },
         nPools={
         %for zone in bldg.thermal_zones:
-        ${zone.nPools if zone.name == "Swimming_hall" else '1'}${',' if not loop.last else ''}
+        ${len(zone.pools) if zone.pools else '1'}${',' if not loop.last else ''}
         %endfor
         },
        poolWallParam={
         %for zone in bldg.thermal_zones:
-            %if zone.name == "Swimming_hall":
+            %if zone.pools:
                 {
                 %for pool in zone.pools:
                     %if pool.pool_wall_construction_type=="concrete_with_insulation":
@@ -94,10 +94,10 @@ AixLib.ThermalZones.ReducedOrder.Multizone.MultizoneEquipped multizone(
         },
       poolParam={
        %for zone in bldg.thermal_zones:
-            %if zone.name == "Swimming_hall":
+            %if zone.pools:
                 {
                 %for pool in zone.pools:
-                    ${zone.parent.name}_DataBase.${zone.name}_DataBase.${zone.name}_${pool.name}()${',' if not loop.last else ''}
+                    ${zone.parent.name}_DataBase.${pool_package_name(zone)}.${pool_record_name(zone, pool)}()${',' if not loop.last else ''}
                 %endfor
                 }${',' if not loop.last else ''}
             %else:

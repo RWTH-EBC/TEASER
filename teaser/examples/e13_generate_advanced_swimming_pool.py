@@ -147,6 +147,9 @@ def readExcelFile(swimmingFacitlity, fileName, prj):
 
 
 
+    # Number of pools, by default as many as the archetype created
+    n_pools = len(swimmingFacitlity.basic_pools_dict)
+
     for zone in swimmingFacitlity.thermal_zones:
         print('Start overwriting default data with individual data.')
         i = 0
@@ -205,13 +208,13 @@ def readExcelFile(swimmingFacitlity, fileName, prj):
 
         # Number of pools
         if zone.name == "swimming_hall":
-            zone.nPools = zoneData[zone.name].values[15]
+            n_pools = zoneData[zone.name].values[15]
             zone.pools.clear()
 
 
     #swimmingFacitlity.thermal_zones[0].pools.clear()
     #swimmingFacitlity.basic_pools_dict.clear()
-    list_pools = poolData.keys()[3:swimmingFacitlity.thermal_zones[0].nPools+3]
+    list_pools = poolData.keys()[3:n_pools+3]
 
     # dict for swimming pools [name, area, length, width,perimeter]
     #basic_pools_dict = {}

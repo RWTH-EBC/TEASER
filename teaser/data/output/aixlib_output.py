@@ -9,6 +9,22 @@ import teaser.logic.utilities as utilities
 import teaser.data.output.modelica_output as modelica_output
 
 
+def pool_package_name(zone):
+    """Return the name of the package holding the pool records of a zone.
+
+    Zone names contain no whitespace, as ThermalZone.name removes it.
+    """
+    return zone.name + "_DataBase"
+
+
+def pool_record_name(zone, pool):
+    """Return the name of the AixLib record of a pool in a zone.
+
+    Whitespace is removed, as Modelica names must not contain it.
+    """
+    return (zone.name + "_" + pool.name).replace(" ", "")
+
+
 def export_multizone(
         buildings,
         prj,
@@ -30,6 +46,11 @@ def export_multizone(
 
     This function uses Mako Templates specified in
     data.output.modelicatemplates.AixLib
+
+    Every thermal zone with pools gets a package <Zone>_DataBase with one
+    record per pool. The MultizoneEquipped model only uses these records
+    for buildings with type_of_building "SwimmingFacility"; for other
+    buildings, the records are exported but the model has no pools.
 
     Parameters
     ----------
@@ -170,7 +191,9 @@ def export_multizone(
                 weather=bldg.parent.weather_file_path,
                 modelica_info=bldg.parent.modelica_info,
                 use_postprocessing_calc=use_postprocessing_calc,
-                export_vars=export_vars))
+                export_vars=export_vars,
+                pool_package_name=pool_package_name,
+                pool_record_name=pool_record_name))
 
             out_file.close()
 
@@ -195,20 +218,23 @@ def export_multizone(
 
                 out_file.close()
 
-            if zone.name == "Swimming_hall" and getattr(zone, "pools", None):
-                pool_db_path = os.path.join(zone_path, "Swimming_hall_DataBase")
+            if zone.pools:
+                pool_db_name = pool_package_name(zone)
+                pool_db_path = os.path.join(zone_path, pool_db_name)
                 utilities.create_path(pool_db_path)
                 _help_package(
                     path=pool_db_path,
-                    name="Swimming_hall_DataBase",
+                    name=pool_db_name,
                     within=prj.name + "." + bldg.name + "." + bldg.name + "_DataBase",
                 )
                 pool_record_names = []
                 for pool in zone.pools:
-                    record_name = "Swimming_hall_" + pool.name
+                    record_name = pool_record_name(zone, pool)
                     pool_record_names.append(record_name)
                     with open(os.path.join(pool_db_path, record_name + ".mo"), 'w') as pool_file:
-                        pool_file.write(template_pool.render_unicode(zone=zone, pool=pool))
+                        pool_file.write(template_pool.render_unicode(
+                            zone=zone, pool=pool, package_name=pool_db_name,
+                            record_name=record_name))
                         pool_file.close()
                 with open(os.path.join(pool_db_path, "package.order"), 'w') as order_file:
                     order_file.write("\n".join(pool_record_names) + "\n")
@@ -222,7 +248,8 @@ def export_multizone(
             path=zone_path,
             package_list=bldg.thermal_zones,
             addition=bldg.name + "_",
-            extra=None)
+            extra=None,
+            pool_package=pool_package_name)
 
 
     _copy_script_unit_tests(os.path.join(dir_scripts, "runUnitTests.py"))
