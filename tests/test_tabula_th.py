@@ -427,7 +427,7 @@ class Test_tabula_th(object):
         assert round(
             1 / (prj.buildings[-1].thermal_zones[-1].ground_floors[-1].r_conduc
                  * prj.buildings[-1].thermal_zones[-1].ground_floors[-1].area),
-            1) == round((1 / (1 / 1.08 - 0.34)), 1)
+            1) == round((1 / (1 / 1.0514 - 0.34)), 1)  #850: accepted -2.8 % (1 cm insulation), TABULA 1.0811
 
         assert round(
             1 / (prj.buildings[-1].thermal_zones[-1].windows[-1].r_conduc

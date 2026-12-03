@@ -23,6 +23,10 @@ class TerracedHouse(SingleFamilyHouse):
     - how to proceed with rooftops (keep them as flat roofs or pitched
       roofs? what orientation?)
 
+    The type elements ('TypeElements_TABULA_DE.json') are calibrated against
+    the U-values of the TABULA WebTool, see SingleFamilyHouse and
+    teaser.data.input.tabula_de_calibration (issue #850).
+
     Parameters
     ----------
 

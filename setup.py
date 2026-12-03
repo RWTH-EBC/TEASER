@@ -53,6 +53,7 @@ setup(
         "teaser.data",
         "teaser.data.input",
         "teaser.data.input.inputdata",
+        "teaser.data.input.tabula_de_calibration",
         "teaser.data.input.inputdata.weatherdata",
         "teaser.data.output",
         "teaser.data.output.modelicatemplate",
@@ -65,7 +66,11 @@ setup(
         "teaser.examples.examplefiles",
     ],
     package_data={
-        "teaser.data.input.inputdata": ["*.json"],
+        "teaser.data.input.inputdata": [
+            "*.json",
+            "TABULA_DE_calibration_report.csv",
+            "TABULA_DE_calibration_report.md",
+        ],
         "teaser.data.input.inputdata.weatherdata": [
             "DEU_BW_Mannheim_107290_TRY2010_12_Jahr_BBSR.mos",
             "ASHRAE140.mos",

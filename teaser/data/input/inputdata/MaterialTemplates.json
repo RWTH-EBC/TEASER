@@ -576,7 +576,7 @@
     "24ce8040-3a43-11e7-9beb-2cd444b2e704": {
         "name": "bituminized_felt_2",
         "density": 1200.0,
-        "thermal_conduc": 5.0,
+        "thermal_conduc": 0.17,
         "heat_capac": 1.0,
         "thickness_default": 0.01,
         "thickness_list": [],
@@ -7779,6 +7779,312 @@
             0.16,
             0.18
         ],
+        "solar_absorp": 0.5
+    },
+    "ee83a916-375e-5c92-87e7-de3baec15b14": {
+        "name": "tabula_de_unheated_space_r_add_030",
+        "density": 1.184,
+        "thermal_conduc": 0.333333,
+        "heat_capac": 1.005,
+        "thickness_default": 0.1,
+        "thickness_list": [],
+        "solar_absorp": 0.5
+    },
+    "aa1cf9e5-2b28-5701-bee3-052732ba6b77": {
+        "name": "tabula_de_insulation_wls_032",
+        "density": 39.5,
+        "thermal_conduc": 0.032,
+        "heat_capac": 1.45,
+        "thickness_default": 0.1,
+        "thickness_list": [],
+        "solar_absorp": 0.5
+    },
+    "59c97cee-8537-58ea-a998-e0e99f37b892": {
+        "name": "tabula_de_hlz_ab_800_lm_din4108_1981",
+        "density": 800.0,
+        "thermal_conduc": 0.33,
+        "heat_capac": 1.0,
+        "thickness_default": 0.365,
+        "thickness_list": [],
+        "solar_absorp": 0.5
+    },
+    "f54ad1b2-5b66-5825-b956-8849529ff41a": {
+        "name": "tabula_de_hlz_w_700_lm_din4108_1981",
+        "density": 700.0,
+        "thermal_conduc": 0.24,
+        "heat_capac": 1.0,
+        "thickness_default": 0.365,
+        "thickness_list": [],
+        "solar_absorp": 0.5
+    },
+    "975b893a-70c7-5207-a82c-d1e9f53b34bd": {
+        "name": "tabula_de_insulation_existing_DE_Ceiling_ReEx_04_02",
+        "density": 39.5,
+        "thermal_conduc": 0.03623,
+        "heat_capac": 1.45,
+        "thickness_default": 0.01,
+        "thickness_list": [],
+        "solar_absorp": 0.5
+    },
+    "e8e14f6a-59f6-510e-bf53-4fb4bad623f3": {
+        "name": "tabula_de_insulation_existing_DE_Floor_ReEx_05_01",
+        "density": 20.0,
+        "thermal_conduc": 0.05,
+        "heat_capac": 0.84,
+        "thickness_default": 0.12,
+        "thickness_list": [],
+        "solar_absorp": 0.5
+    },
+    "1330893a-548b-57c9-8aa2-a4ddd42c5471": {
+        "name": "tabula_de_insulation_existing_DE_Ceiling_ReEx_06_01",
+        "density": 60.0,
+        "thermal_conduc": 0.03905,
+        "heat_capac": 0.85,
+        "thickness_default": 0.12,
+        "thickness_list": [],
+        "solar_absorp": 0.5
+    },
+    "4000ced2-2ea5-5f0e-a4f2-246182301122": {
+        "name": "tabula_de_insulation_existing_DE_Floor_ReEx_06_01",
+        "density": 39.5,
+        "thermal_conduc": 0.03644,
+        "heat_capac": 1.45,
+        "thickness_default": 0.01,
+        "thickness_list": [],
+        "solar_absorp": 0.5
+    },
+    "53786592-41ed-54f5-8a0e-9977d9da9c94": {
+        "name": "tabula_de_insulation_existing_DE_Ceiling_ReEx_06_01_AB_06",
+        "density": 60.0,
+        "thermal_conduc": 0.03864,
+        "heat_capac": 0.85,
+        "thickness_default": 0.12,
+        "thickness_list": [],
+        "solar_absorp": 0.5
+    },
+    "c37b6dc6-d272-5afc-9984-446cc6e8a153": {
+        "name": "tabula_de_insulation_existing_DE_Ceiling_ReEx_04_02_MFH_04",
+        "density": 60.0,
+        "thermal_conduc": 0.03965,
+        "heat_capac": 0.85,
+        "thickness_default": 0.12,
+        "thickness_list": [],
+        "solar_absorp": 0.5
+    },
+    "901a1cfc-08d5-5a10-9fd0-ec3ea1d2bdfc": {
+        "name": "tabula_de_insulation_existing_DE_Floor_ReEx_07_01",
+        "density": 20.0,
+        "thermal_conduc": 0.05,
+        "heat_capac": 0.84,
+        "thickness_default": 0.12,
+        "thickness_list": [],
+        "solar_absorp": 0.5
+    },
+    "1be3e3e2-bef8-5862-8c1e-be0062fee194": {
+        "name": "tabula_de_insulation_existing_DE_Ceiling_ReEx_07_01",
+        "density": 39.5,
+        "thermal_conduc": 0.03687,
+        "heat_capac": 1.45,
+        "thickness_default": 0.01,
+        "thickness_list": [],
+        "solar_absorp": 0.5
+    },
+    "c1830d0a-91b1-50f3-ab38-879fe88c128a": {
+        "name": "tabula_de_insulation_existing_DE_Floor_ReEx_08_01",
+        "density": 20.0,
+        "thermal_conduc": 0.05,
+        "heat_capac": 0.84,
+        "thickness_default": 0.12,
+        "thickness_list": [],
+        "solar_absorp": 0.5
+    },
+    "92a39fdf-fd1a-5bf7-811e-aa5431792cb2": {
+        "name": "tabula_de_insulation_existing_DE_Ceiling_ReEx_08_01",
+        "density": 40.0,
+        "thermal_conduc": 0.04701,
+        "heat_capac": 0.84,
+        "thickness_default": 0.0,
+        "thickness_list": [],
+        "solar_absorp": 0.5
+    },
+    "0b09b595-bab6-5462-b845-59fcb5a9752d": {
+        "name": "tabula_de_equivalent_rafter_DE_Roof_ReEx_10_02",
+        "density": 94.76,
+        "thermal_conduc": 0.03901,
+        "heat_capac": 1.545,
+        "thickness_default": 0.18,
+        "thickness_list": [],
+        "solar_absorp": 0.5
+    },
+    "6019df45-90f6-52c2-9dfe-4cf0f0fbc234": {
+        "name": "tabula_de_equivalent_timberframe_DE_Wall_ReEx_05_01",
+        "density": 94.76,
+        "thermal_conduc": 0.05335,
+        "heat_capac": 1.545,
+        "thickness_default": 0.05,
+        "thickness_list": [],
+        "solar_absorp": 0.5
+    },
+    "756fd2e4-2091-52a6-ae15-69d7e89a84d5": {
+        "name": "tabula_de_equivalent_rafter_DE_Roof_ReEx_05_01",
+        "density": 94.76,
+        "thermal_conduc": 0.05788,
+        "heat_capac": 1.545,
+        "thickness_default": 0.05,
+        "thickness_list": [],
+        "solar_absorp": 0.5
+    },
+    "71ae77cb-56e9-5f85-b1f2-3ccd2e2d607d": {
+        "name": "tabula_de_insulation_existing_DE_Roof_ReEx_06_02",
+        "density": 39.5,
+        "thermal_conduc": 0.0362,
+        "heat_capac": 1.45,
+        "thickness_default": 0.01,
+        "thickness_list": [],
+        "solar_absorp": 0.5
+    },
+    "67db84d5-cae8-52f5-99d5-f5d2807fc628": {
+        "name": "tabula_de_equivalent_rafter_DE_Roof_ReEx_06_01",
+        "density": 94.76,
+        "thermal_conduc": 0.04957,
+        "heat_capac": 1.545,
+        "thickness_default": 0.08,
+        "thickness_list": [],
+        "solar_absorp": 0.5
+    },
+    "bd8198d9-5071-5012-beb4-103e0bc343b1": {
+        "name": "tabula_de_equivalent_rafter_DE_Roof_ReEx_08_01",
+        "density": 94.76,
+        "thermal_conduc": 0.05677,
+        "heat_capac": 1.545,
+        "thickness_default": 0.12,
+        "thickness_list": [],
+        "solar_absorp": 0.5
+    },
+    "73013a6e-b67b-5ec9-a4fc-9a9355331679": {
+        "name": "tabula_de_equivalent_rafter_DE_Roof_ReEx_09_01",
+        "density": 94.76,
+        "thermal_conduc": 0.05261,
+        "heat_capac": 1.545,
+        "thickness_default": 0.13,
+        "thickness_list": [],
+        "solar_absorp": 0.5
+    },
+    "226d9e47-f617-5c49-af73-8da128c4d980": {
+        "name": "tabula_de_equivalent_rafter_DE_Roof_ReEx_10_01",
+        "density": 94.76,
+        "thermal_conduc": 0.04427,
+        "heat_capac": 1.545,
+        "thickness_default": 0.16,
+        "thickness_list": [],
+        "solar_absorp": 0.5
+    },
+    "4173a5ae-71f4-55a9-83c4-5c4bf1a1b6a3": {
+        "name": "tabula_de_equivalent_rafter_DE_Roof_ReEx_11_02",
+        "density": 94.76,
+        "thermal_conduc": 0.04552,
+        "heat_capac": 1.545,
+        "thickness_default": 0.21,
+        "thickness_list": [],
+        "solar_absorp": 0.5
+    },
+    "48da1b82-dc3e-575c-b8e9-0704b393079a": {
+        "name": "tabula_de_equivalent_rafter_DE_Roof_ReEx_11_02_SFH_12",
+        "density": 94.76,
+        "thermal_conduc": 0.04173,
+        "heat_capac": 1.545,
+        "thickness_default": 0.27,
+        "thickness_list": [],
+        "solar_absorp": 0.5
+    },
+    "b1bb4b9c-7d75-5852-9c06-a539fb42f992": {
+        "name": "tabula_de_equivalent_rafter_DE_Roof_ReEx_11_02_TH_12",
+        "density": 94.76,
+        "thermal_conduc": 0.04101,
+        "heat_capac": 1.545,
+        "thickness_default": 0.29,
+        "thickness_list": [],
+        "solar_absorp": 0.5
+    },
+    "0f72b93d-5d5d-52d3-8547-059d961d9a6b": {
+        "name": "tabula_de_equivalent_rafter_DE_Roof_Insulation12cm_01",
+        "density": 94.76,
+        "thermal_conduc": 0.05853,
+        "heat_capac": 1.545,
+        "thickness_default": 0.12,
+        "thickness_list": [],
+        "solar_absorp": 0.5
+    },
+    "565e5414-bd7e-557f-a44e-6fd21c5e83a4": {
+        "name": "tabula_de_equivalent_rafter_DE_Roof_Insulation30cm_01",
+        "density": 94.76,
+        "thermal_conduc": 0.04419,
+        "heat_capac": 1.545,
+        "thickness_default": 0.3,
+        "thickness_list": [],
+        "solar_absorp": 0.5
+    },
+    "f46fb894-250c-5fa1-9cc1-803a457763d0": {
+        "name": "tabula_de_equivalent_rafter_DE_Roof_Insulation12cm_01_MFH_03_retrofit",
+        "density": 94.76,
+        "thermal_conduc": 0.06536,
+        "heat_capac": 1.545,
+        "thickness_default": 0.12,
+        "thickness_list": [],
+        "solar_absorp": 0.5
+    },
+    "a275a951-4287-50f5-85b4-351cb8907dd7": {
+        "name": "tabula_de_equivalent_rafter_DE_Roof_Insulation30cm_01_MFH_03_adv_retrofit",
+        "density": 94.76,
+        "thermal_conduc": 0.04563,
+        "heat_capac": 1.545,
+        "thickness_default": 0.3,
+        "thickness_list": [],
+        "solar_absorp": 0.5
+    },
+    "64c877ed-9365-5973-8818-54467e3df3a1": {
+        "name": "tabula_de_equivalent_rafter_DE_Roof_Ijoists-Insulation30cm_01",
+        "density": 94.76,
+        "thermal_conduc": 0.04259,
+        "heat_capac": 1.545,
+        "thickness_default": 0.25,
+        "thickness_list": [],
+        "solar_absorp": 0.5
+    },
+    "9d79df77-e7c5-51b8-9ae2-e61db33cf319": {
+        "name": "tabula_de_equivalent_rafter_DE_Roof_Ijoists-Insulation30cm_01_SFH_11_adv_retrofit",
+        "density": 94.76,
+        "thermal_conduc": 0.04074,
+        "heat_capac": 1.545,
+        "thickness_default": 0.39,
+        "thickness_list": [],
+        "solar_absorp": 0.5
+    },
+    "c462d1da-6e7a-5775-899b-bec5d2ccffe0": {
+        "name": "tabula_de_equivalent_rafter_DE_Roof_Ijoists-Insulation30cm_01_SFH_12_retrofit",
+        "density": 94.76,
+        "thermal_conduc": 0.04137,
+        "heat_capac": 1.545,
+        "thickness_default": 0.3,
+        "thickness_list": [],
+        "solar_absorp": 0.5
+    },
+    "9cfbf3e7-bca9-5acf-ae5e-b699c8d61610": {
+        "name": "tabula_de_equivalent_rafter_DE_Roof_Ijoists-Insulation30cm_01_SFH_12_adv_retrofit",
+        "density": 94.76,
+        "thermal_conduc": 0.04057,
+        "heat_capac": 1.545,
+        "thickness_default": 0.39,
+        "thickness_list": [],
+        "solar_absorp": 0.5
+    },
+    "a485a32b-4980-56db-99e7-f7fb0c1b64e0": {
+        "name": "tabula_de_equivalent_rafter_DE_Roof_Ijoists-Insulation30cm_01_TH_12_retrofit",
+        "density": 94.76,
+        "thermal_conduc": 0.0416,
+        "heat_capac": 1.545,
+        "thickness_default": 0.3,
+        "thickness_list": [],
         "solar_absorp": 0.5
     }
 }

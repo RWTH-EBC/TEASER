@@ -1,0 +1,333 @@
+{
+    "source": "https://www.iwu.de/fileadmin/publikationen/gebaeudebestand/episcope/2015_IWU_LogaEtAl_Deutsche-Wohngeb%C3%A4udetypologie.pdf",
+    "edition": "IWU Deutsche Wohngebaeudetypologie, 10 February 2015",
+    "variant": "Gas, building variants 001/002/003 (not biomass/electricity variants)",
+    "note": "Nominal insulation thicknesses derived from U-values, not mandatory construction dimensions. For homogeneous layers retain WLS and fit thickness to the precise WebTool target with the retained TEASER structural layers. For inhomogeneous roofs use the nominal thickness and bound the equivalent conductivity. No change to legacy uninsulated roof representations.",
+    "buildings": {
+        "SFH.11": {
+            "001": {
+                "page": 246,
+                "elements": {
+                    "Rooftop": {
+                        "nominal_thickness": 0.21,
+                        "insulation_lambda": 0.035
+                    },
+                    "OuterWall": {
+                        "nominal_thickness": 0.12,
+                        "insulation_lambda": 0.035
+                    },
+                    "GroundFloor": {
+                        "nominal_thickness": 0.1,
+                        "insulation_lambda": 0.035
+                    }
+                }
+            },
+            "002": {
+                "page": 247,
+                "elements": {
+                    "Rooftop": {
+                        "nominal_thickness": 0.25,
+                        "insulation_lambda": 0.035
+                    },
+                    "OuterWall": {
+                        "nominal_thickness": 0.17,
+                        "insulation_lambda": 0.035
+                    },
+                    "GroundFloor": {
+                        "nominal_thickness": 0.14,
+                        "insulation_lambda": 0.035
+                    }
+                }
+            },
+            "003": {
+                "page": 247,
+                "elements": {
+                    "Rooftop": {
+                        "nominal_thickness": 0.39,
+                        "insulation_lambda": 0.035
+                    },
+                    "OuterWall": {
+                        "nominal_thickness": 0.29,
+                        "insulation_lambda": 0.035
+                    },
+                    "GroundFloor": {
+                        "nominal_thickness": 0.29,
+                        "insulation_lambda": 0.035
+                    }
+                }
+            }
+        },
+        "TH.11": {
+            "001": {
+                "page": 252,
+                "elements": {
+                    "Rooftop": {
+                        "nominal_thickness": 0.21,
+                        "insulation_lambda": 0.035
+                    },
+                    "OuterWall": {
+                        "nominal_thickness": 0.12,
+                        "insulation_lambda": 0.035
+                    },
+                    "GroundFloor": {
+                        "nominal_thickness": 0.1,
+                        "insulation_lambda": 0.035
+                    }
+                }
+            },
+            "002": {
+                "page": 253,
+                "elements": {
+                    "Rooftop": {
+                        "nominal_thickness": 0.25,
+                        "insulation_lambda": 0.035
+                    },
+                    "OuterWall": {
+                        "nominal_thickness": 0.17,
+                        "insulation_lambda": 0.035
+                    },
+                    "GroundFloor": {
+                        "nominal_thickness": 0.14,
+                        "insulation_lambda": 0.035
+                    }
+                }
+            },
+            "003": {
+                "page": 253,
+                "elements": {
+                    "Rooftop": {
+                        "nominal_thickness": 0.39,
+                        "insulation_lambda": 0.035
+                    },
+                    "OuterWall": {
+                        "nominal_thickness": 0.29,
+                        "insulation_lambda": 0.035
+                    },
+                    "GroundFloor": {
+                        "nominal_thickness": 0.29,
+                        "insulation_lambda": 0.035
+                    }
+                }
+            }
+        },
+        "MFH.11": {
+            "001": {
+                "page": 258,
+                "elements": {
+                    "Rooftop": {
+                        "nominal_thickness": 0.18,
+                        "insulation_lambda": 0.035
+                    },
+                    "OuterWall": {
+                        "nominal_thickness": 0.12,
+                        "insulation_lambda": 0.035
+                    },
+                    "GroundFloor": {
+                        "nominal_thickness": 0.1,
+                        "insulation_lambda": 0.035
+                    }
+                }
+            },
+            "002": {
+                "page": 259,
+                "elements": {
+                    "Rooftop": {
+                        "nominal_thickness": 0.35,
+                        "insulation_lambda": 0.035
+                    },
+                    "OuterWall": {
+                        "nominal_thickness": 0.24,
+                        "insulation_lambda": 0.035
+                    },
+                    "GroundFloor": {
+                        "nominal_thickness": 0.19,
+                        "insulation_lambda": 0.035
+                    }
+                }
+            },
+            "003": {
+                "page": 259,
+                "elements": {
+                    "Rooftop": {
+                        "nominal_thickness": 0.4,
+                        "insulation_lambda": 0.032
+                    },
+                    "OuterWall": {
+                        "nominal_thickness": 0.28,
+                        "insulation_lambda": 0.035
+                    },
+                    "GroundFloor": {
+                        "nominal_thickness": 0.29,
+                        "insulation_lambda": 0.035
+                    }
+                }
+            }
+        },
+        "SFH.12": {
+            "001": {
+                "page": 264,
+                "elements": {
+                    "Rooftop": {
+                        "nominal_thickness": 0.27,
+                        "insulation_lambda": 0.035
+                    },
+                    "OuterWall": {
+                        "nominal_thickness": 0.2,
+                        "insulation_lambda": 0.035
+                    },
+                    "GroundFloor": {
+                        "nominal_thickness": 0.2,
+                        "insulation_lambda": 0.035
+                    }
+                }
+            },
+            "002": {
+                "page": 265,
+                "elements": {
+                    "Rooftop": {
+                        "nominal_thickness": 0.3,
+                        "insulation_lambda": 0.035
+                    },
+                    "OuterWall": {
+                        "nominal_thickness": 0.22,
+                        "insulation_lambda": 0.035
+                    },
+                    "GroundFloor": {
+                        "nominal_thickness": 0.22,
+                        "insulation_lambda": 0.035
+                    }
+                }
+            },
+            "003": {
+                "page": 265,
+                "elements": {
+                    "Rooftop": {
+                        "nominal_thickness": 0.39,
+                        "insulation_lambda": 0.035
+                    },
+                    "OuterWall": {
+                        "nominal_thickness": 0.28,
+                        "insulation_lambda": 0.035
+                    },
+                    "GroundFloor": {
+                        "nominal_thickness": 0.29,
+                        "insulation_lambda": 0.035
+                    }
+                }
+            }
+        },
+        "TH.12": {
+            "001": {
+                "page": 270,
+                "elements": {
+                    "Rooftop": {
+                        "nominal_thickness": 0.29,
+                        "insulation_lambda": 0.035
+                    },
+                    "OuterWall": {
+                        "nominal_thickness": 0.22,
+                        "insulation_lambda": 0.035
+                    },
+                    "GroundFloor": {
+                        "nominal_thickness": 0.22,
+                        "insulation_lambda": 0.035
+                    }
+                }
+            },
+            "002": {
+                "page": 271,
+                "elements": {
+                    "Rooftop": {
+                        "nominal_thickness": 0.3,
+                        "insulation_lambda": 0.035
+                    },
+                    "OuterWall": {
+                        "nominal_thickness": 0.22,
+                        "insulation_lambda": 0.035
+                    },
+                    "GroundFloor": {
+                        "nominal_thickness": 0.22,
+                        "insulation_lambda": 0.035
+                    }
+                }
+            },
+            "003": {
+                "page": 271,
+                "elements": {
+                    "Rooftop": {
+                        "nominal_thickness": 0.39,
+                        "insulation_lambda": 0.035
+                    },
+                    "OuterWall": {
+                        "nominal_thickness": 0.28,
+                        "insulation_lambda": 0.035
+                    },
+                    "GroundFloor": {
+                        "nominal_thickness": 0.29,
+                        "insulation_lambda": 0.035
+                    }
+                }
+            }
+        },
+        "MFH.12": {
+            "001": {
+                "page": 276,
+                "elements": {
+                    "Rooftop": {
+                        "nominal_thickness": 0.14,
+                        "insulation_lambda": 0.035
+                    },
+                    "OuterWall": {
+                        "nominal_thickness": 0.11,
+                        "insulation_lambda": 0.035
+                    },
+                    "GroundFloor": {
+                        "nominal_thickness": 0.12,
+                        "insulation_lambda": 0.035
+                    }
+                }
+            },
+            "002": {
+                "page": 277,
+                "elements": {
+                    "Rooftop": {
+                        "nominal_thickness": 0.36,
+                        "insulation_lambda": 0.035
+                    },
+                    "OuterWall": {
+                        "nominal_thickness": 0.3,
+                        "insulation_lambda": 0.035
+                    },
+                    "GroundFloor": {
+                        "nominal_thickness": 0.3,
+                        "insulation_lambda": 0.035
+                    }
+                }
+            },
+            "003": {
+                "page": 277,
+                "elements": {
+                    "Rooftop": {
+                        "nominal_thickness": 0.4,
+                        "insulation_lambda": 0.032
+                    },
+                    "OuterWall": {
+                        "nominal_thickness": 0.28,
+                        "insulation_lambda": 0.035
+                    },
+                    "GroundFloor": {
+                        "nominal_thickness": 0.29,
+                        "insulation_lambda": 0.035
+                    }
+                }
+            }
+        }
+    },
+    "material_corrections": {
+        "bituminized_felt_2": {
+            "thermal_conduc": 0.17,
+            "source": "https://www.hamburg.de/resource/blob/190582/4523febf3c69d9f64aa7f3d19b22721f/din4108-4-data.pdf",
+            "table": "DIN 4108-4:2020-11, table 1, rows 7.3.1 and 7.3.2; bitumen membranes, density 1200 kg/m3"
+        }
+    }
+}
