@@ -24,6 +24,10 @@ class ApartmentBlock(SingleFamilyHouse):
     - how to proceed with rooftops (keep them as flat roofs or pitched
       roofs? what orientation?)
 
+    The type elements ('TypeElements_TABULA_DE.json') are calibrated against
+    the U-values of the TABULA WebTool, see SingleFamilyHouse and
+    scripts/tabula_de_calibration in the TEASER repository (issue #850).
+
     Parameters
     ----------
 

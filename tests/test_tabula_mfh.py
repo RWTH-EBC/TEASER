@@ -441,7 +441,7 @@ class Test_tabula_mfh(object):
             elif "_2_" in floor.construction_data:
 
                 assert round(1 / (floor.r_conduc * floor.area),
-                             1) == round((1 / (1 / 1.0 - 0.17)), 1)
+                             1) == round((1 / (1 / 1.0 - 0.34)), 1)
 
         assert round(
             1 / (prj.buildings[-1].thermal_zones[-1].windows[-1].r_conduc
@@ -466,7 +466,7 @@ class Test_tabula_mfh(object):
         assert round(
             1 / (prj.buildings[-1].thermal_zones[-1].rooftops[-1].r_conduc
                  * prj.buildings[-1].thermal_zones[-1].rooftops[-1].area),
-            1) == round((1 / (1 / 1.08 - 0.17)), 1)
+            1) == round((1 / (1 / 1.08 - 0.21)), 1)
 
         assert round(
             1 / (prj.buildings[-1].thermal_zones[-1].outer_walls[-1].r_conduc
@@ -511,7 +511,7 @@ class Test_tabula_mfh(object):
         assert round(
             1 / (prj.buildings[-1].thermal_zones[-1].ground_floors[-1].r_conduc
                  * prj.buildings[-1].thermal_zones[-1].ground_floors[-1].area),
-            1) == round((1 / (1 / 1.08 - 0.34)), 1)
+            1) == round((1 / (1 / 1.0514 - 0.34)), 1)
 
         assert round(
             1 / (prj.buildings[-1].thermal_zones[-1].windows[-1].r_conduc
@@ -1237,7 +1237,7 @@ class Test_tabula_mfh(object):
             elif "_2_" in floor.construction_data:
 
                 assert round(1 / (floor.r_conduc * floor.area),
-                             1) == round((1 / (1 / 0.23 - 0.34)), 1)
+                             1) == round((1 / (1 / 0.2346 - 0.34)), 1)
 
         assert round(
             1 / (prj.buildings[-1].thermal_zones[-1].windows[-1].r_conduc
@@ -1529,7 +1529,7 @@ class Test_tabula_mfh(object):
         assert round(
             1 / (prj.buildings[-1].thermal_zones[-1].ground_floors[-1].r_conduc
                  * prj.buildings[-1].thermal_zones[-1].ground_floors[-1].area),
-            1) == round((1 / (1 / 0.17 - 0.34)), 1)
+            1) == round((1 / (1 / 0.1214 - 0.34)), 1)
 
         assert round(
             1 / (prj.buildings[-1].thermal_zones[-1].windows[-1].r_conduc
@@ -1564,7 +1564,7 @@ class Test_tabula_mfh(object):
         assert round(
             1 / (prj.buildings[-1].thermal_zones[-1].ground_floors[-1].r_conduc
                  * prj.buildings[-1].thermal_zones[-1].ground_floors[-1].area),
-            1) == round((1 / (1 / 0.17 - 0.34)), 1)
+            1) == round((1 / (1 / 0.1127 - 0.34)), 1)
 
         assert round(
             1 / (prj.buildings[-1].thermal_zones[-1].windows[-1].r_conduc

@@ -37,20 +37,36 @@ class SingleFamilyHouse(Residential):
     the surface area for heat transmission, but is only used to calculate the
     interior wall area, which is not specified in TABULA at all. Further, TABULA
     does not specify any specific user profile, by default the SingleFamilyHouse
-    class has exactly one usage zone, which is 'Living'. TABULA also does not
-    always specify the exact construction of building elements, but always
-    provides a prescribed U-Value. We used the U-Value and the given material
-    information to determine thickness of each layer and implemented it into
-    elements json ('teaser.data.input.inputdata.TypeElements_TABULA_DE.json'). The
-    material properties have been taken from MASEA Material data base
-    (http://www.masea-ensan.de/). As there might be some differences in the
-    assumptions for material properties from TABULA and MASEA the U-Value might
-    not always be exactly the same as in TABULA but is always in an acceptable
-    range. The U-Value has been calculated using combined constant values for
-    interior and exterior heat transmission, we used a resistance of 0.17
-    (m2*K)/W for outer walls, windows, flat roofs and doors; 0.34 (m2*K)/W  for
-    ground floors to unheated cellars and 0.17 (m2*K)/W  to direct ground
-    coupled floors, 0.21 (m2*K)/W  was taken for pitched roofs.
+    class has exactly one usage zone, which is 'Living'. The constructions of
+    the type elements
+    ('teaser.data.input.inputdata.TypeElements_TABULA_DE.json') are
+    calibrated against the U-values of the TABULA WebTool
+    (scripts/tabula_de_calibration in the TEASER repository, issue #850).
+    The layers follow the construction descriptions of the TABULA typology
+    brochure. Existing
+    insulation keeps the TABULA thickness; its conductivity, which TABULA
+    does not specify, is fitted within 0.035-0.050 W/(m K). Uninsulated
+    constructions use typical materials of the period and a fine-tuned
+    load-bearing layer (+-20 %). Inhomogeneous layers (insulation between
+    rafters, timber frame) use equivalent conductivities bounded to
+    0.035-0.08 W/(m K). For 2010+ constructions the building-specific
+    brochure sheets supply nominal thicknesses and WLS. The additional
+    resistance of adjacent unheated spaces (TABULA R_add, cellar ceilings and
+    ceilings to unheated attics) is modelled as an outermost layer. The
+    refurbishment states apply the TABULA measures (WLS 035, wall measures
+    with external render) to the existing layers: a measure replaces existing
+    insulation at the measure location and is added otherwise. Cellar
+    underside measures preserve insulation above the slab. Pitched roof
+    measures clear the designated rafter cavity, including historic infill
+    where applicable, and retain the other roof layers. Refurbishment is
+    never worse than the existing state. The U-value is evaluated with
+    combined constant surface resistances: 0.17 (m2*K)/W for outer walls,
+    windows, flat roofs, doors and floors on soil; 0.34 (m2*K)/W for floors
+    to unheated cellars (and floors on soil whose construction TABULA also
+    uses above a cellar) and 0.21 (m2*K)/W for pitched roofs and ceilings to
+    unheated attics. The report
+    'scripts/tabula_de_calibration/report/TABULA_DE_calibration_report.md'
+    lists the U-value of every element and the remaining deviations.
 
     Parameters
     ----------
