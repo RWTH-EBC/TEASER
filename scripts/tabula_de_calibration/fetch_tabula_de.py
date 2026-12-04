@@ -14,10 +14,10 @@ Only the fields listed in ``FIELDS_GLOBAL`` and ``FIELDS_SLOT`` are kept.
 
 Usage::
 
-    python -m teaser.data.input.tabula_de_calibration.fetch_tabula_de
+    python -m scripts.tabula_de_calibration.fetch_tabula_de
 
 The snapshot is written to
-``teaser/data/input/inputdata/TABULA_DE_reference_<YYYY-MM-DD>.json``.
+``scripts/tabula_de_calibration/data/TABULA_DE_reference_<YYYY-MM-DD>.json``.
 The calibration itself (calibrate_tabula_de.py) works offline from this
 snapshot.
 """
@@ -79,9 +79,7 @@ FIELD_ALIASES = {"b_tranmission_": "b_transmission_"}
 
 logger = logging.getLogger(__name__)
 
-INPUTDATA = os.path.join(
-    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "inputdata"
-)
+DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 
 
 def _decode(raw, content_type):
@@ -175,7 +173,7 @@ def fetch_all(pause=0.2):
     return buildings
 
 
-def main(out_dir=INPUTDATA):
+def main(out_dir=DATA):
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     date = datetime.date.today().isoformat()
     buildings = fetch_all()

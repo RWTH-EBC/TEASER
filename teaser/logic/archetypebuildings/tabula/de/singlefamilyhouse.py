@@ -38,10 +38,12 @@ class SingleFamilyHouse(Residential):
     interior wall area, which is not specified in TABULA at all. Further, TABULA
     does not specify any specific user profile, by default the SingleFamilyHouse
     class has exactly one usage zone, which is 'Living'. The constructions of
-    the type elements ('teaser.data.input.inputdata.TypeElements_TABULA_DE.json')
-    are calibrated against the U-values of the TABULA WebTool
-    (teaser.data.input.tabula_de_calibration, issue #850). The layers follow
-    the construction descriptions of the TABULA typology brochure. Existing
+    the type elements
+    ('teaser.data.input.inputdata.TypeElements_TABULA_DE.json') are
+    calibrated against the U-values of the TABULA WebTool
+    (scripts/tabula_de_calibration in the TEASER repository, issue #850).
+    The layers follow the construction descriptions of the TABULA typology
+    brochure. Existing
     insulation keeps the TABULA thickness; its conductivity, which TABULA
     does not specify, is fitted within 0.035-0.050 W/(m K). Uninsulated
     constructions use typical materials of the period and a fine-tuned
@@ -63,8 +65,8 @@ class SingleFamilyHouse(Residential):
     to unheated cellars (and floors on soil whose construction TABULA also
     uses above a cellar) and 0.21 (m2*K)/W for pitched roofs and ceilings to
     unheated attics. The report
-    'teaser.data.input.inputdata.TABULA_DE_calibration_report.md' lists the
-    U-value of every element and the remaining deviations.
+    'scripts/tabula_de_calibration/report/TABULA_DE_calibration_report.md'
+    lists the U-value of every element and the remaining deviations.
 
     Parameters
     ----------

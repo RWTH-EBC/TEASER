@@ -35,8 +35,15 @@ from typing import Optional, TYPE_CHECKING
 if TYPE_CHECKING:
     from teaser.data.dataclass import DataClass
 
+#: Directory of this script folder (scripts/tabula_de_calibration)
+HERE = os.path.dirname(os.path.abspath(__file__))
+#: Calibration inputs: TABULA snapshot, construction assumptions, baseline
+DATA = os.path.join(HERE, "data")
+#: Calibration report (md, csv)
+REPORT_DIR = os.path.join(HERE, "report")
+#: TEASER input data of this repository, target of the calibrated JSONs
 INPUTDATA = os.path.join(
-    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "inputdata"
+    os.path.dirname(os.path.dirname(HERE)), "teaser", "data", "input", "inputdata"
 )
 
 STATES = {
@@ -89,9 +96,9 @@ AREA_WARN = 0.03
 
 def latest_snapshot_path():
     """Return the path of the newest TABULA_DE_reference_*.json."""
-    paths = sorted(glob.glob(os.path.join(INPUTDATA, "TABULA_DE_reference_*.json")))
+    paths = sorted(glob.glob(os.path.join(DATA, "TABULA_DE_reference_*.json")))
     if not paths:
-        raise FileNotFoundError("No TABULA_DE_reference_*.json in inputdata")
+        raise FileNotFoundError(f"No TABULA_DE_reference_*.json in {DATA}")
     return paths[-1]
 
 

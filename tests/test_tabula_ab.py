@@ -237,7 +237,7 @@ class Test_tabula_ab(object):
         assert round(
             1 / (prj.buildings[-1].thermal_zones[-1].rooftops[-1].r_conduc
                  * prj.buildings[-1].thermal_zones[-1].rooftops[-1].area),
-            1) == round((1 / (1 / 1.08 - 0.21)), 1)  #850: ceiling to unheated attic -> R_s 0.21
+            1) == round((1 / (1 / 1.08 - 0.21)), 1)
 
         assert round(
             1 / (prj.buildings[-1].thermal_zones[-1].outer_walls[-1].r_conduc
@@ -282,7 +282,7 @@ class Test_tabula_ab(object):
         assert round(
             1 / (prj.buildings[-1].thermal_zones[-1].ground_floors[-1].r_conduc
                  * prj.buildings[-1].thermal_zones[-1].ground_floors[-1].area),
-            1) == round((1 / (1 / 1.0514 - 0.34)), 1)  #850: accepted -2.8 % (1 cm insulation), TABULA 1.0811
+            1) == round((1 / (1 / 1.0514 - 0.34)), 1)
 
         assert round(
             1 / (prj.buildings[-1].thermal_zones[-1].windows[-1].r_conduc

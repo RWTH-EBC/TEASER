@@ -2,15 +2,15 @@
 
 Works offline from
 
-- the TABULA snapshot ``inputdata/TABULA_DE_reference_<date>.json``
+- the TABULA snapshot ``data/TABULA_DE_reference_<date>.json``
   (see fetch_tabula_de.py),
-- the pre-calibration catalogue and material library in ``baseline/``.
+- the pre-calibration catalogue and material library in ``data/baseline/``.
 
 and writes, deterministically,
 
-- the updated ``TypeElements_TABULA_DE.json``,
+- the updated ``teaser/data/input/inputdata/TypeElements_TABULA_DE.json``,
 - new material records in ``MaterialTemplates.json`` and
-- the report ``inputdata/TABULA_DE_calibration_report.{md,csv}``.
+- the report ``report/TABULA_DE_calibration_report.{md,csv}``.
 
 The baseline files are copied verbatim from BASELINE_COMMIT. Changes to
 calibration assumptions belong in this module or the assumptions JSON.
@@ -21,7 +21,10 @@ the calibrated catalogue that would invalidate the calibration.
 
 Usage::
 
-    python -m teaser.data.input.tabula_de_calibration.calibrate_tabula_de
+    python -m scripts.tabula_de_calibration.calibrate_tabula_de
+
+Run it from the repository root, so that the TEASER of this repository is
+imported.
 
 Method (see the module ``ureference`` for the U-value convention and the
 mapping of TEASER elements to TABULA element slots):
@@ -69,11 +72,11 @@ import re
 import uuid
 from typing import Optional, Union
 
-from teaser.data.input.tabula_de_calibration import ureference as ur
+from scripts.tabula_de_calibration import ureference as ur
 
-BASELINE_DIR = os.path.join(os.path.dirname(__file__), "baseline")
+BASELINE_DIR = os.path.join(ur.DATA, "baseline")
 BASELINE_COMMIT = "92ec587c7cb25837879db52e2cd0cd46763ceaf4"
-DEFAULT_SNAPSHOT = os.path.join(ur.INPUTDATA, "TABULA_DE_reference_2026-12-01.json")
+DEFAULT_SNAPSHOT = os.path.join(ur.DATA, "TABULA_DE_reference_2026-12-01.json")
 
 # ---------------------------------------------------------------------------
 # Configuration
@@ -378,7 +381,7 @@ TARGET_U_CLASSES = {"11", "12"}
 # nominal thicknesses and WLS specifications. Source pages are stored with
 # the data and included in the calibration report.
 MODERN_ASSUMPTIONS = ur.load_json(
-    os.path.join(ur.INPUTDATA, "TABULA_DE_construction_assumptions.json")
+    os.path.join(ur.DATA, "TABULA_DE_construction_assumptions.json")
 )
 
 
@@ -960,6 +963,8 @@ def place_floor_insulation(
     else:
         pos = 1 if FINISH_PATTERN.match(layers[0]["m"]) else 0
     if measure_type == "Replace":
+        if group["tabula_class"] not in TARGET_U_CLASSES:
+            flags.append("expected: Replace keeps the existing load-bearing layer")
         # All replace measures in the snapshot apply to concrete slabs.
         [slab] = [i for i, layer in enumerate(layers) if layer["m"] == "concrete"]
         insulation = [i for i, layer in enumerate(layers) if is_insulation(layer["m"])]
@@ -1001,7 +1006,7 @@ def build_refurbished(group, std_layers, std_u, mats):
     parsed = parse_measure(measure)
     if parsed is None:
         raise ValueError(f"Unknown measure {measure}")
-    component, _kind, d = parsed
+    component, kind, d = parsed
     spec = modern_spec(group)
     lam_measure = WLS_MEASURE
     if spec:
@@ -1089,6 +1094,11 @@ def build_refurbished(group, std_layers, std_u, mats):
             ]
             if external:
                 log.append("removed existing external insulation and render")
+        if kind == "Masonry-Insulation" and measure_type == "Add":
+            # TABULA's measure resistance exceeds d / 0.035 by about 0.18
+            # m2K/W, presumably an outer masonry shell. Only insulation and
+            # render are added here.
+            flags.append("expected: outer masonry shell of the measure not modelled")
         layers = layers + [new, render_layer(mats)]
     elif component in ("Roof", "Ceiling"):
         if measure_type == "Replace":
@@ -1241,8 +1251,14 @@ def run(
     snapshot_path: Optional[Union[str, os.PathLike]] = None,
     out_dir: Union[str, os.PathLike] = ur.INPUTDATA,
     write: bool = True,
+    report_dir: Optional[Union[str, os.PathLike]] = None,
 ) -> tuple[dict, dict, list, Materials]:
-    """Calibrate from frozen inputs and optionally write the regenerated artifacts."""
+    """Calibrate from frozen inputs and optionally write the regenerated artifacts.
+
+    The catalogue and material library are written to out_dir, the report to
+    report_dir (default: ur.REPORT_DIR if out_dir is the TEASER input data,
+    otherwise out_dir).
+    """
     from teaser.data.dataclass import DataClass
     from teaser.data.utilities import ConstructionData
 
@@ -1405,6 +1421,7 @@ def run(
                     ),
                     ("changes", "; ".join(info["log"])),
                     ("flags", "; ".join(flags)),
+                    ("group", deviation_groups(flags)),
                     ("layers", describe(layers)),
                 ]
             )
@@ -1436,7 +1453,11 @@ def run(
             os.path.join(out_dir, os.path.basename(ur.catalogue_path())), catalogue
         )
         _write_json(materials_output, published_materials)
-        _write_report(report, mats, out_dir, snapshot)
+        if report_dir is None:
+            same = os.path.realpath(out_dir) == os.path.realpath(ur.INPUTDATA)
+            report_dir = ur.REPORT_DIR if same else out_dir
+        os.makedirs(report_dir, exist_ok=True)
+        _write_report(report, mats, report_dir, snapshot)
     return catalogue, templates, report, mats
 
 
@@ -1447,6 +1468,68 @@ def _write_json(path, data):
 
 
 REPORT_NAME = "TABULA_DE_calibration_report"
+
+#: Causes of documented deviations from TABULA. A flag (prefix) assigns an
+#: element to a group; an element can belong to several groups.
+DEVIATION_GROUPS = collections.OrderedDict(
+    [
+        (
+            "A",
+            (
+                "TABULA Replace arithmetic: TABULA computes U from the measure "
+                "(and R_add) alone; TEASER keeps the layers that remain "
+                "(slab, masonry, screed)",
+                ("expected: Replace keeps the existing load-bearing layer",),
+            ),
+        ),
+        (
+            "B",
+            (
+                "TEASER layer decision: insulation on the other side of the slab "
+                "or between masonry leaves is kept; outer masonry shell of a "
+                "measure not modelled",
+                (
+                    "expected: insulation on other side of slab retained",
+                    "expected: insulation inside the wall kept",
+                    "expected: outer masonry shell of the measure not modelled",
+                ),
+            ),
+        ),
+        (
+            "C",
+            (
+                "TABULA retrofit worse than the existing state: the existing "
+                "construction is kept (never worse)",
+                ("expected: never worse",),
+            ),
+        ),
+        (
+            "D",
+            (
+                "TABULA U not reachable with the described layers within the "
+                "plausibility bounds",
+                ("manual:",),
+            ),
+        ),
+        (
+            "E",
+            (
+                "Core insulation replaces the air layer of a cavity wall; "
+                "TABULA keeps the air-layer resistance",
+                ("expected: core insulation replaces air layer",),
+            ),
+        ),
+    ]
+)
+
+
+def deviation_groups(flags):
+    """Return the deviation groups (e.g. "A, B") of a list of flags."""
+    return ", ".join(
+        group
+        for group, (_text, prefixes) in DEVIATION_GROUPS.items()
+        if any(flag.startswith(prefixes) for flag in flags)
+    )
 
 
 def _write_report(report, mats, out_dir, snapshot):
@@ -1468,7 +1551,7 @@ def _write_report(report, mats, out_dir, snapshot):
         "# TABULA DE type elements: calibration report",
         "",
         (
-            "Generated by `teaser/data/input/tabula_de_calibration/calibrate_tabula_de.py` "
+            "Generated by `scripts/tabula_de_calibration/calibrate_tabula_de.py` "
             "(issue #850). Do not edit by hand."
         ),
         "",
@@ -1546,17 +1629,39 @@ def _write_report(report, mats, out_dir, snapshot):
         ),
         "",
     ]
+    lines += [
+        "## Deviation groups",
+        "",
+        "Every element outside +-{:.0%} is assigned to at least one group. "
+        "Groups A, C and D occur with layers as described by TABULA; B and E "
+        "are TEASER layer decisions.".format(TOLERANCE),
+        "",
+        "| group | cause | flagged elements | outside +-{:.0%} |".format(TOLERANCE),
+        "|---|---|---|---|",
+    ]
+    for group, (text, _prefixes) in DEVIATION_GROUPS.items():
+        members = [r for r in report if group in r["group"].split(", ")]
+        outside = [r for r in members if abs(float(r["deviation"])) > TOLERANCE]
+        lines.append(
+            "| {} | {} | {} | {} |".format(group, text, len(members), len(outside))
+        )
     flagged = [r for r in report if r["flags"]]
     lines += [
+        "",
         "## Flagged elements",
         "",
-        "| key | target | after | dev. | flags |",
-        "|---|---|---|---|---|",
+        "| key | target | after | dev. | group | flags |",
+        "|---|---|---|---|---|---|",
     ]
     for r in flagged:
         lines.append(
-            "| {} | {} | {} | {:+.1%} | {} |".format(
-                r["key"], r["u_target"], r["u_after"], float(r["deviation"]), r["flags"]
+            "| {} | {} | {} | {:+.1%} | {} | {} |".format(
+                r["key"],
+                r["u_target"],
+                r["u_after"],
+                float(r["deviation"]),
+                r["group"],
+                r["flags"],
             )
         )
     lines += [

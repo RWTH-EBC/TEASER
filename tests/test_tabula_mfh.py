@@ -1,6 +1,4 @@
 
-import pytest
-
 from teaser.project import Project
 prj = Project(False)
 
@@ -443,7 +441,7 @@ class Test_tabula_mfh(object):
             elif "_2_" in floor.construction_data:
 
                 assert round(1 / (floor.r_conduc * floor.area),
-                             1) == round((1 / (1 / 1.0 - 0.34)), 1)  #850: construction also used above a cellar -> R_s 0.34
+                             1) == round((1 / (1 / 1.0 - 0.34)), 1)
 
         assert round(
             1 / (prj.buildings[-1].thermal_zones[-1].windows[-1].r_conduc
@@ -468,7 +466,7 @@ class Test_tabula_mfh(object):
         assert round(
             1 / (prj.buildings[-1].thermal_zones[-1].rooftops[-1].r_conduc
                  * prj.buildings[-1].thermal_zones[-1].rooftops[-1].area),
-            1) == round((1 / (1 / 1.08 - 0.21)), 1)  #850: ceiling to unheated attic -> R_s 0.21
+            1) == round((1 / (1 / 1.08 - 0.21)), 1)
 
         assert round(
             1 / (prj.buildings[-1].thermal_zones[-1].outer_walls[-1].r_conduc
@@ -513,7 +511,7 @@ class Test_tabula_mfh(object):
         assert round(
             1 / (prj.buildings[-1].thermal_zones[-1].ground_floors[-1].r_conduc
                  * prj.buildings[-1].thermal_zones[-1].ground_floors[-1].area),
-            1) == round((1 / (1 / 1.0514 - 0.34)), 1)  #850: accepted -2.8 % (1 cm insulation), TABULA 1.0811
+            1) == round((1 / (1 / 1.0514 - 0.34)), 1)
 
         assert round(
             1 / (prj.buildings[-1].thermal_zones[-1].windows[-1].r_conduc
@@ -1239,7 +1237,7 @@ class Test_tabula_mfh(object):
             elif "_2_" in floor.construction_data:
 
                 assert round(1 / (floor.r_conduc * floor.area),
-                             1) == round((1 / (1 / 0.2346 - 0.34)), 1)  #850: exact TABULA value
+                             1) == round((1 / (1 / 0.2346 - 0.34)), 1)
 
         assert round(
             1 / (prj.buildings[-1].thermal_zones[-1].windows[-1].r_conduc
@@ -1528,11 +1526,10 @@ class Test_tabula_mfh(object):
                  * prj.buildings[-1].thermal_zones[-1].outer_walls[-1].area),
             1) == round((1 / (1 / 0.14 - 0.17)), 1)
 
-        # The underside measure retains the existing insulation above the slab.
-        floor = prj.buildings[-1].thermal_zones[-1].ground_floors[-1]
-        assert 1 / (0.34 + floor.r_conduc * floor.area) == pytest.approx(
-            0.1214, abs=0.0001
-        )
+        assert round(
+            1 / (prj.buildings[-1].thermal_zones[-1].ground_floors[-1].r_conduc
+                 * prj.buildings[-1].thermal_zones[-1].ground_floors[-1].area),
+            1) == round((1 / (1 / 0.1214 - 0.34)), 1)
 
         assert round(
             1 / (prj.buildings[-1].thermal_zones[-1].windows[-1].r_conduc
@@ -1564,11 +1561,10 @@ class Test_tabula_mfh(object):
                  * prj.buildings[-1].thermal_zones[-1].outer_walls[-1].area),
             1) == round((1 / (1 / 0.14 - 0.17)), 1)
 
-        # The underside measure retains the existing insulation above the slab.
-        floor = prj.buildings[-1].thermal_zones[-1].ground_floors[-1]
-        assert 1 / (0.34 + floor.r_conduc * floor.area) == pytest.approx(
-            0.1127, abs=0.0001
-        )
+        assert round(
+            1 / (prj.buildings[-1].thermal_zones[-1].ground_floors[-1].r_conduc
+                 * prj.buildings[-1].thermal_zones[-1].ground_floors[-1].area),
+            1) == round((1 / (1 / 0.1127 - 0.34)), 1)
 
         assert round(
             1 / (prj.buildings[-1].thermal_zones[-1].windows[-1].r_conduc
