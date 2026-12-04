@@ -3,24 +3,22 @@ name: Python CI
 on:
   push:
 
+# Test of RWTH-EBC/ci_templates pull request #33 (do not merge). ci_pipeline.yml calls the
+# other templates @main, so the templates of the branch python-310-minimum are called
+# directly: the Python 3.9 test job should run on ubuntu-24.04, the 3.13 job on
+# ubuntu-latest, and the example converter of ci_templates converts the examples.
 jobs:
-  ci:
-    uses: RWTH-EBC/ci_templates/.github/workflows/ci_pipeline.yml@main
-    secrets:
-      GH_TOKEN: ${{ secrets.GH_TOKEN }}
-      GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
-      PYPI_PASSWORD: ${{ secrets.PYPI_PASSWORD }}
+  tests:
+    uses: RWTH-EBC/ci_templates/.github/workflows/tests.yml@python-310-minimum
     with:
-      PYTHON_VERSION: "3.13"
-      USE_PYLINT: true
-      USE_RUFF: true
-      BUILD_PACKAGE: true
-      GENERATE_DOCUMENTATION: true
-      USE_SEMANTIC_RELEASE: false
-      EXECUTE_TESTS: true
-      EXECUTE_COVERAGE_TEST: true
-      CONVERT_EXAMPLES: true
+      PYTHON_TEST_MATRIX: '["3.9", "3.13"]'
       EXTRA_REQUIREMENTS: '[report,simulation]'
-      PYTHON_PACKAGE_NAME: 'teaser'
+
+  convert_examples:
+    needs: tests
+    if: always()
+    uses: RWTH-EBC/ci_templates/.github/workflows/examples_converter.yml@python-310-minimum
+    with:
+      CONVERT_EXAMPLES: true
+      PYTHON_VERSION: "3.13"
       EXAMPLE_CONVERTER_CONFIG: 'teaser/examples/converter.toml'
-      PYPI_RELEASE: true
