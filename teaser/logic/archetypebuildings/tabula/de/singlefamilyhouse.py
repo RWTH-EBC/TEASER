@@ -53,7 +53,10 @@ class SingleFamilyHouse(Residential):
     ceilings to unheated attics) is modelled as an outermost layer. The
     refurbishment states apply the TABULA measures (WLS 035, wall measures
     with external render) to the existing layers: a measure replaces existing
-    insulation in the same layer and is added otherwise; refurbishment is
+    insulation at the measure location and is added otherwise. Cellar
+    underside measures preserve insulation above the slab. Pitched roof
+    measures clear the designated rafter cavity, including historic infill
+    where applicable, and retain the other roof layers. Refurbishment is
     never worse than the existing state. The U-value is evaluated with
     combined constant surface resistances: 0.17 (m2*K)/W for outer walls,
     windows, flat roofs, doors and floors on soil; 0.34 (m2*K)/W for floors

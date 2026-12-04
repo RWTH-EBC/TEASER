@@ -66,6 +66,7 @@ setup(
         "teaser.examples.examplefiles",
     ],
     package_data={
+        "teaser.data.input.tabula_de_calibration": ["baseline/*.json"],
         "teaser.data.input.inputdata": [
             "*.json",
             "TABULA_DE_calibration_report.csv",

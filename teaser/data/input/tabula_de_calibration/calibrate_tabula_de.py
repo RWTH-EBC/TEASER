@@ -4,14 +4,20 @@ Works offline from
 
 - the TABULA snapshot ``inputdata/TABULA_DE_reference_<date>.json``
   (see fetch_tabula_de.py),
-- the current catalogue ``inputdata/TypeElements_TABULA_DE.json`` and
-- ``inputdata/MaterialTemplates.json``
+- the pre-calibration catalogue and material library in ``baseline/``.
 
 and writes, deterministically,
 
 - the updated ``TypeElements_TABULA_DE.json``,
 - new material records in ``MaterialTemplates.json`` and
 - the report ``inputdata/TABULA_DE_calibration_report.{md,csv}``.
+
+The baseline files are copied verbatim from BASELINE_COMMIT. Changes to
+calibration assumptions belong in this module or the assumptions JSON.
+When the output directory already contains a material library, regeneration
+updates the calibration's generated records and explicit material corrections.
+It preserves other records and rejects changes to shared materials used by
+the calibrated catalogue that would invalidate the calibration.
 
 Usage::
 
@@ -51,17 +57,23 @@ Every manual decision is encoded in the configuration section below. Do not
 hand-edit the generated JSON.
 """
 
+from __future__ import annotations
+
 import collections
 import copy
 import csv
-import glob
 import json
 import math
 import os
 import re
 import uuid
+from typing import Optional, Union
 
 from teaser.data.input.tabula_de_calibration import ureference as ur
+
+BASELINE_DIR = os.path.join(os.path.dirname(__file__), "baseline")
+BASELINE_COMMIT = "92ec587c7cb25837879db52e2cd0cd46763ceaf4"
+DEFAULT_SNAPSHOT = os.path.join(ur.INPUTDATA, "TABULA_DE_reference_2026-12-01.json")
 
 # ---------------------------------------------------------------------------
 # Configuration
@@ -81,7 +93,7 @@ CORE_BOUND = 0.20
 #: Maximum deviation after the best WLS before an element is left for manual
 #: decision
 WLS_DEVIATION_LIMIT = 0.05
-#: Tolerance of the unit tests
+#: Relative U-value deviation reported as out of tolerance
 TOLERANCE = 0.02
 #: Thickness rounding [m]
 ROUND = 0.001
@@ -390,9 +402,6 @@ AGE_GROUP_FIXES = {
     "Rooftop_[2009, 2015]_tabula_de_adv_retrofit_1_SFH": [2010, 2015],
 }
 
-#: Material records with fitted values, rebuilt on every run
-GENERATED_PREFIXES = ("tabula_de_equivalent_", "tabula_de_insulation_existing_")
-
 UUID_NAMESPACE = uuid.UUID("6b1b5c2e-8505-4a0e-9d3a-850ab1e5de85")
 
 # ---------------------------------------------------------------------------
@@ -405,22 +414,17 @@ def _round(value):
 class Materials:
     """Material registry by name (MaterialTemplates + new records)."""
 
-    def __init__(self, templates, legacy=None):
+    def __init__(self, templates: dict) -> None:
         self.templates = templates
         self.by_name = {}
         for material_id, record in templates.items():
             self.by_name.setdefault(record["name"], material_id)
         self.new = collections.OrderedDict()
-        # generated records of the previous run: readable as input layers,
-        # but not part of the output (see GENERATED_PREFIXES)
-        self.legacy = legacy or {}
 
     def id(self, name):
         return self.by_name[name]
 
     def get(self, name):
-        if name not in self.by_name and name in self.legacy:
-            return self.legacy[name]
         return self.templates[self.by_name[name]]
 
     def lam(self, name):
@@ -695,17 +699,9 @@ def calibrate_existing(group, layers, mats):
     layers = prepare_existing(group, layers, mats, log)
     layers = _merge_insulation(layers, log)
     r_add = group["slot_data"].get("r_add_unheatedspace") or 0.0
-    r_add_new = False
-    present = [
-        layer for layer in layers if layer["m"].startswith("tabula_de_unheated_space_")
-    ]
-    if r_add and present:
-        # already calibrated catalogue: keep the layer (idempotent run)
-        present[0]["role"] = "r_add"
-    elif r_add:
+    if r_add:
         layers.append({"m": mats.r_add(r_add), "d": R_ADD_THICKNESS, "role": "r_add"})
         log.append(f"R_add {r_add} as unheated-space layer")
-        r_add_new = True
     ins = [i for i, layer in enumerate(layers) if is_insulation(layer["m"])]
 
     # existing insulation thickness
@@ -828,7 +824,7 @@ def calibrate_existing(group, layers, mats):
     d_new = (1.0 / target - r_s - other) * mats.lam(layers[c]["m"])
     d_old = layers[c]["d"]
     d_ref = d_old
-    if r_add_new and not template_used(log):
+    if r_add and not template_used(log):
         # TEASER 2017 layers contained R_add implicitly: reference for the
         # plausibility bound is the thickness net of R_add
         net = d_old - r_add * mats.lam(layers[c]["m"])
@@ -858,9 +854,8 @@ def template_used(log):
 def _fit_insulation(layers, i, target, r_s, mats, info, code, tune_core=True):
     """Fit insulation thickness at the selected conductivity.
 
-    When tune_core is enabled, remaining rounding deviation is removed with
-    the load-bearing layer,
-    so that a second run on the calibrated catalogue is a fixed point.
+    When tune_core is enabled, reduce residual rounding error with a bounded
+    change to the load-bearing layer.
     """
     other = resistance([layer for j, layer in enumerate(layers) if j != i], mats)
     d_new = _round((1.0 / target - r_s - other) * mats.lam(layers[i]["m"]))
@@ -892,6 +887,92 @@ def _fit_insulation(layers, i, target, r_s, mats, info, code, tune_core=True):
 # ---------------------------------------------------------------------------
 
 MEASURE_RE = re.compile(r"DE\.(\w+)\.([\w-]*?)(\d\d)cm\.\d\d")
+
+# IWU, TABULA Scientific Report Germany (2012), Appendix C:
+# https://episcope.eu/fileadmin/tabula/public/docs/scientific/DE_TABULA_ScientificReport_IWU.pdf
+# DE.Roof.Insulation12cm.01 clears the space between rafters where needed.
+# The 30 cm measure also fills that cavity. Only these named cavity fills can
+# be removed; the lining and roof cover are retained.
+RAFTER_CAVITY_FILL = {
+    "DE.Roof.ReEx.01.01": None,  # empty cavity, no explicit layer
+    "DE.Roof.ReEx.01.02": "light_clay_with_straw_1200",
+    "DE.Roof.ReEx.03.01": "air_layer",
+    "DE.Roof.ReEx.03.02": "slag_and_GGBFS_concrete_1000",
+}
+
+# Appendix C describes the .01/.03 floor insulation measures below cellar
+# ceilings (or above where access requires it). Soil has no underside access.
+# The modern slab examples put insulation below the screed, above the slab.
+FLOOR_MEASURE_SIDE = {
+    ("Cellar", "DE.Floor.Insulation08cm.01"): "below",
+    ("Cellar", "DE.Floor.Insulation08cm.03"): "below",
+    ("Cellar", "DE.Floor.Insulation12cm.01"): "below",
+    ("Cellar", "DE.Floor.Insulation20cm.01"): "below",
+    ("Soil", "DE.Floor.Insulation06cm.02"): "above",
+    ("Soil", "DE.Floor.Insulation08cm.01"): "above",
+    ("Soil", "DE.Floor.Insulation12cm.01"): "above",
+    ("Soil", "DE.Floor.Insulation12cm.02"): "above",
+    ("Soil", "DE.Floor.Insulation20cm.01"): "above",
+    ("Soil", "DE.Floor.Slab-Insulation12cm.01"): "above",
+    ("Soil", "DE.Floor.Slab-Insulation24cm.01"): "above",
+}
+
+
+def rafter_cavity(layers: list[dict], construction_code: str) -> slice:
+    """Return the replaceable rafter layer or an insertion point for an empty cavity."""
+    if construction_code in RAFTER_CAVITY_FILL:
+        fill = RAFTER_CAVITY_FILL[construction_code]
+        if fill is None:
+            cover = [
+                i for i, layer in enumerate(layers)
+                if layer["m"] == "solid_brick_extruded"
+            ]
+            has_insulation = any(is_insulation(layer["m"]) for layer in layers)
+            if len(cover) == 1 and not has_insulation:
+                return slice(cover[0], cover[0])
+            raise ValueError(f"{construction_code}: cannot locate empty rafter cavity")
+        candidates = [i for i, layer in enumerate(layers) if layer["m"] == fill]
+    else:
+        candidates = [
+            i for i, layer in enumerate(layers)
+            if layer["m"].startswith("tabula_de_equivalent_rafter_")
+        ]
+    if len(candidates) != 1:
+        raise ValueError(f"{construction_code}: cannot identify a single rafter cavity")
+    i = candidates[0]
+    return slice(i, i + 1)
+
+
+def place_floor_insulation(
+    layers: list[dict],
+    new: dict,
+    group: dict,
+    measure: str,
+    measure_type: str,
+    log: list[str],
+    flags: list[str],
+) -> None:
+    """Place insulation on the specified side, replacing only insulation there."""
+    border = group["slot_data"]["code_constructionborder"]
+    side = FLOOR_MEASURE_SIDE[border, measure]
+    if side == "below":
+        pos = len(layers)
+    else:
+        pos = 1 if FINISH_PATTERN.match(layers[0]["m"]) else 0
+    if measure_type == "Replace":
+        # All replace measures in the snapshot apply to concrete slabs.
+        [slab] = [i for i, layer in enumerate(layers) if layer["m"] == "concrete"]
+        insulation = [i for i, layer in enumerate(layers) if is_insulation(layer["m"])]
+        same_side = [i for i in insulation if (i < slab) == (side == "above")]
+        if same_side:
+            pos = same_side[0]
+            for i in reversed(same_side):
+                del layers[i]
+            log.append(f"removed existing insulation {side} the slab")
+        if len(insulation) > len(same_side):
+            flags.append("expected: insulation on other side of slab retained")
+    layers.insert(pos, new)
+    log.append(f"placed measure {side} the floor construction")
 
 
 def parse_measure(code):
@@ -955,10 +1036,10 @@ def build_refurbished(group, std_layers, std_u, mats):
     new = {"m": mats.wls(lam_measure), "d": d, "role": "measure"}
 
     if pitched and measure_type == "Replace":
-        # new insulation between rafters: keep inner lining and cover,
-        # equivalent conductivity with the TABULA thickness
-        layers = [layers[0], dict(new), layers[-1]]
-        other = resistance([layers[0], layers[-1]] + tail, mats)
+        cavity = rafter_cavity(layers, group["code"])
+        for layer in layers[cavity]:
+            log.append(f"cleared rafter cavity: {layer['m']} ({layer['d']:g} m)")
+        other = resistance(layers[:cavity.start] + layers[cavity.stop:] + tail, mats)
         lam = fit_equivalent(
             d, 1.0 / target - r_s - other, group["key"], modern=bool(spec)
         )
@@ -973,7 +1054,7 @@ def build_refurbished(group, std_layers, std_u, mats):
                 group["state"].replace("tabula_de_", ""),
             ),
         )
-        layers[1]["m"] = name
+        layers[cavity] = [dict(new, m=name)]
         log.append(f"equivalent lambda {lam:.4f} ({name})")
     elif component == "Wall" and measure in CORE_FILL_MEASURES:
         layers = _core_fill(layers, CORE_FILL_MEASURES[measure], mats, group)
@@ -1030,21 +1111,7 @@ def build_refurbished(group, std_layers, std_u, mats):
         else:
             layers.insert(len(layers) - 1, new)
     elif component == "Floor":
-        cellar = slot.get("code_constructionborder") == "Cellar"
-        if measure_type == "Replace" and ins:
-            if group["tabula_class"] not in TARGET_U_CLASSES:
-                flags.append("expected: Replace keeps the existing load-bearing layer")
-            pos = ins[0]
-            layers = [layer for i, layer in enumerate(layers) if i not in ins]
-            log.append("removed existing insulation")
-            layers.insert(pos, new)
-        elif cellar:
-            # TABULA: insulation below the cellar ceiling
-            layers = layers + [new]
-        else:
-            # floors on soil: insulation on top, below the floor finish
-            pos = 1 if FINISH_PATTERN.match(layers[0]["m"]) else 0
-            layers.insert(pos, new)
+        place_floor_insulation(layers, new, group, measure, measure_type, log, flags)
     else:
         raise ValueError(f"Unhandled measure {measure}")
 
@@ -1129,11 +1196,64 @@ def describe(layers):
     return " | ".join("{}:{:g}".format(layer["m"], layer["d"]) for layer in layers)
 
 
-def run(snapshot_path=None, out_dir=ur.INPUTDATA, write=True):
-    snapshot = ur.load_snapshot(snapshot_path)
-    with open(ur.catalogue_path(), encoding="utf-8") as file:
+def merge_material_output(
+    current: dict, baseline: dict, calibrated: dict, used: set[str]
+) -> dict:
+    """Apply calibration-owned changes to an existing shared material library.
+
+    Shared dependencies must match the frozen records, allowing for the
+    explicit corrections in the calibrated library. Generated records are
+    owned by the calibration through their stable ID and name.
+    """
+    merged = dict(current)
+    current_ids_by_name = collections.defaultdict(set)
+    for material_id, record in current.items():
+        if isinstance(record, dict):
+            current_ids_by_name[record["name"]].add(material_id)
+
+    for material_id, record in calibrated.items():
+        name = record["name"]
+        if material_id not in baseline:
+            conflicting_ids = current_ids_by_name[name] - {material_id}
+            if conflicting_ids or (
+                material_id in current and current[material_id]["name"] != name
+            ):
+                raise ValueError(f"Generated material conflicts with existing record: {name}")
+            merged[material_id] = record
+            continue
+
+        original = baseline[material_id]
+        corrected = record != original
+        if material_id not in used and not corrected:
+            continue
+        if material_id not in current or current[material_id] not in (original, record):
+            raise ValueError(
+                f"Shared material differs from the calibration baseline: {name} "
+                f"({material_id}). Reconcile the material before regenerating."
+            )
+        if corrected:
+            merged[material_id] = record
+
+    return merged
+
+
+def run(
+    snapshot_path: Optional[Union[str, os.PathLike]] = None,
+    out_dir: Union[str, os.PathLike] = ur.INPUTDATA,
+    write: bool = True,
+) -> tuple[dict, dict, list, Materials]:
+    """Calibrate from frozen inputs and optionally write the regenerated artifacts."""
+    from teaser.data.dataclass import DataClass
+    from teaser.data.utilities import ConstructionData
+
+    if write and os.path.realpath(out_dir) == os.path.realpath(BASELINE_DIR):
+        raise ValueError("Calibration outputs cannot overwrite the frozen baseline")
+    snapshot = ur.load_snapshot(DEFAULT_SNAPSHOT if snapshot_path is None else snapshot_path)
+    baseline_catalogue = os.path.join(BASELINE_DIR, "TypeElements_TABULA_DE.json")
+    baseline_materials = os.path.join(BASELINE_DIR, "MaterialTemplates.json")
+    with open(baseline_catalogue, encoding="utf-8") as file:
         catalogue = json.load(file, object_pairs_hook=collections.OrderedDict)
-    with open(ur.materials_path(), encoding="utf-8") as file:
+    with open(baseline_materials, encoding="utf-8") as file:
         templates = json.load(file, object_pairs_hook=collections.OrderedDict)
     original = copy.deepcopy(catalogue)
     original_materials = copy.deepcopy(templates)
@@ -1143,23 +1263,16 @@ def run(snapshot_path=None, out_dir=ur.INPUTDATA, write=True):
         )
         if correction:
             record["thermal_conduc"] = correction["thermal_conduc"]
-    # Records generated by a previous run are rebuilt from scratch, so that
-    # their names do not depend on the history of earlier runs.
-    legacy_by_id = {
-        material_id: record
-        for material_id, record in templates.items()
-        if record["name"].startswith(GENERATED_PREFIXES)
-    }
-    for material_id in legacy_by_id:
-        del templates[material_id]
-    mats = Materials(
-        templates, {record["name"]: record for record in legacy_by_id.values()}
+    mats = Materials(templates)
+    area_data = DataClass(
+        ConstructionData.custom,
+        custom_path_type_elements=baseline_catalogue,
+        custom_path_material_templates=baseline_materials,
     )
-    mats_by_id = dict(templates, **legacy_by_id)
 
     catalogue, renamed = fix_age_groups(catalogue)
     problems = ur.age_group_overlaps(catalogue)
-    rows = ur.build_mapping(snapshot, catalogue)
+    rows = ur.build_mapping(snapshot, catalogue, area_data=area_data)
     problems += ur.age_group_gaps(catalogue, rows)
     if problems:
         raise ValueError(f"Age group problems: {problems}")
@@ -1175,6 +1288,7 @@ def run(snapshot_path=None, out_dir=ur.INPUTDATA, write=True):
         groups.setdefault(gid, {})[row["variant_tabula"]] = row
 
     results = collections.OrderedDict()  # key -> (layers, info, row)
+    inherited_reversals = {}
     old_key = {v: k for k, v in renamed.items()}
 
     def u_before(key, r_s):
@@ -1195,7 +1309,7 @@ def run(snapshot_path=None, out_dir=ur.INPUTDATA, write=True):
             ):
                 raise ValueError(f"{key} mapped to different targets")
             continue
-        layers0 = layers_from_catalogue(catalogue[key], mats_by_id)
+        layers0 = layers_from_catalogue(catalogue[key], original_materials)
         layers, info = calibrate_existing(row, layers0, mats)
         results[key] = (layers, info, row)
 
@@ -1217,12 +1331,18 @@ def run(snapshot_path=None, out_dir=ur.INPUTDATA, write=True):
                     raise ValueError(f"{key} built differently by two archetypes")
                 continue
             results[key] = (layers, info, row)
+        ordinary, advanced = variants["002"], variants["003"]
+        if advanced["u_target"] > ordinary["u_target"]:
+            inherited_reversals[advanced["key"]] = (
+                f"TABULA advanced target {advanced['u_target']:.4f} exceeds "
+                f"standard retrofit {ordinary['u_target']:.4f}"
+            )
 
     # windows and doors: verify only
     for gid, variants in groups.items():
         for row in variants.values():
             if row["element_type"] in ("Window", "Door") and row["key"] not in results:
-                layers = layers_from_catalogue(catalogue[row["key"]], mats_by_id)
+                layers = layers_from_catalogue(catalogue[row["key"]], original_materials)
                 results[row["key"]] = (
                     layers,
                     {
@@ -1251,6 +1371,8 @@ def run(snapshot_path=None, out_dir=ur.INPUTDATA, write=True):
             flags.append(f"deviation > {TOLERANCE:.0%}")
         if abs(row["area_deviation"]) > ur.AREA_WARN:
             flags.append("area deviation {:+.1%}".format(row["area_deviation"]))
+        if key in inherited_reversals:
+            flags.append(inherited_reversals[key])
         report.append(
             collections.OrderedDict(
                 [
@@ -1289,39 +1411,31 @@ def run(snapshot_path=None, out_dir=ur.INPUTDATA, write=True):
         )
     report.sort(key=lambda r: r["key"])
 
-    # Remove obsolete records owned by this generator, but preserve any
-    # referenced by another catalogue. Otherwise corrected lambdas leave
-    # unused unphysical alternatives in the material library indefinitely.
+    # Keep the entire shared baseline library and only the new records used
+    # by the generated catalogue.
     used = {
         layer["material"]["material_id"]
         for entry in catalogue.values()
         for layer in entry["layer"].values()
     }
-    for path in glob.glob(os.path.join(ur.INPUTDATA, "TypeElements*.json")):
-        if os.path.abspath(path) == os.path.abspath(ur.catalogue_path()):
-            continue
-        for entry in ur.load_json(path).values():
-            used.update(
-                layer["material"]["material_id"]
-                for layer in entry.get("layer", {}).values()
-            )
-    for material_id, record in list(templates.items()):
-        if (
-            record["name"].startswith(GENERATED_PREFIXES)
-            and material_id == str(uuid.uuid5(UUID_NAMESPACE, record["name"]))
-            and material_id not in used
-        ):
+    for material_id in list(mats.new):
+        if material_id not in used:
             del templates[material_id]
-            mats.new.pop(material_id, None)
+            del mats.new[material_id]
 
     if write:
+        materials_output = os.path.join(out_dir, os.path.basename(ur.materials_path()))
+        if os.path.exists(materials_output):
+            published_materials = merge_material_output(
+                ur.load_json(materials_output), original_materials, templates, used
+            )
+        else:
+            published_materials = templates
         os.makedirs(out_dir, exist_ok=True)
         _write_json(
             os.path.join(out_dir, os.path.basename(ur.catalogue_path())), catalogue
         )
-        _write_json(
-            os.path.join(out_dir, os.path.basename(ur.materials_path())), templates
-        )
+        _write_json(materials_output, published_materials)
         _write_report(report, mats, out_dir, snapshot)
     return catalogue, templates, report, mats
 
@@ -1345,6 +1459,11 @@ def _write_report(report, mats, out_dir, snapshot):
         writer.writerows(report)
 
     devs = [abs(float(r["deviation"])) for r in report]
+    opaque_devs = [
+        abs(float(r["deviation"]))
+        for r in report
+        if not r["key"].startswith(("Window_", "Door_"))
+    ]
     lines = [
         "# TABULA DE type elements: calibration report",
         "",
@@ -1357,11 +1476,18 @@ def _write_report(report, mats, out_dir, snapshot):
             snapshot["header"]["retrieval_date"], snapshot["header"]["source"]
         ),
         (
+            f"- TEASER baseline: commit `{BASELINE_COMMIT}`. The Before column "
+            "uses the baseline layers and material data with the same surface "
+            "resistance as the regenerated value."
+        ),
+        (
             "- U = 1 / (R_s + sum(d/lambda)); R_s 0.17 (walls, windows, doors, flat roofs, "
-            "floors on soil), 0.21 (pitched roofs, ceilings to unheated attics), 0.34 "
-            "(floors to unheated cellars)"
+            "most floors on soil), 0.21 (pitched roofs, ceilings to unheated attics), "
+            "0.34 (floors to unheated cellars and soil floors sharing a cellar construction)"
         ),
         f"- Elements: {len(report)}; max. |deviation| {max(devs):.1%}; elements within +-{TOLERANCE:.0%}: {sum(d <= TOLERANCE for d in devs)}",
+        f"- Opaque elements (walls, roofs, floors) within +-{TOLERANCE:.0%}: "
+        f"{sum(d <= TOLERANCE for d in opaque_devs)} of {len(opaque_devs)}",
         "",
         (
             "- Existing insulation with a TABULA thickness: conductivity fitted "
@@ -1378,6 +1504,13 @@ def _write_report(report, mats, out_dir, snapshot):
         (
             "- Bituminous felt: lambda 0.17 W/(m K), DIN 4108-4:2020-11, "
             "table 1, rows 7.3.1/7.3.2 (source URL in the assumptions file)."
+        ),
+        (
+            "- Pitched roof measures clear only the designated cavity layer. For "
+            "the named solid infills, this removes their thermal mass in line with "
+            "the assumed cavity clearance. Advanced cellar insulation is installed "
+            "below the slab and preserves insulation above it. This can yield lower "
+            "U-values than TABULA's replacement target."
         ),
         "",
         "## Calibration material records",

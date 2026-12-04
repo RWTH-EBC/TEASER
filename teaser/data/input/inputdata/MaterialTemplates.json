@@ -7790,39 +7790,12 @@
         "thickness_list": [],
         "solar_absorp": 0.5
     },
-    "aa1cf9e5-2b28-5701-bee3-052732ba6b77": {
-        "name": "tabula_de_insulation_wls_032",
-        "density": 39.5,
-        "thermal_conduc": 0.032,
-        "heat_capac": 1.45,
-        "thickness_default": 0.1,
-        "thickness_list": [],
-        "solar_absorp": 0.5
-    },
-    "59c97cee-8537-58ea-a998-e0e99f37b892": {
-        "name": "tabula_de_hlz_ab_800_lm_din4108_1981",
-        "density": 800.0,
-        "thermal_conduc": 0.33,
-        "heat_capac": 1.0,
-        "thickness_default": 0.365,
-        "thickness_list": [],
-        "solar_absorp": 0.5
-    },
-    "f54ad1b2-5b66-5825-b956-8849529ff41a": {
-        "name": "tabula_de_hlz_w_700_lm_din4108_1981",
-        "density": 700.0,
-        "thermal_conduc": 0.24,
-        "heat_capac": 1.0,
-        "thickness_default": 0.365,
-        "thickness_list": [],
-        "solar_absorp": 0.5
-    },
     "975b893a-70c7-5207-a82c-d1e9f53b34bd": {
         "name": "tabula_de_insulation_existing_DE_Ceiling_ReEx_04_02",
-        "density": 39.5,
-        "thermal_conduc": 0.03623,
-        "heat_capac": 1.45,
-        "thickness_default": 0.01,
+        "density": 60.0,
+        "thermal_conduc": 0.03965,
+        "heat_capac": 0.85,
+        "thickness_default": 0.12,
         "thickness_list": [],
         "solar_absorp": 0.5
     },
@@ -7838,7 +7811,7 @@
     "1330893a-548b-57c9-8aa2-a4ddd42c5471": {
         "name": "tabula_de_insulation_existing_DE_Ceiling_ReEx_06_01",
         "density": 60.0,
-        "thermal_conduc": 0.03905,
+        "thermal_conduc": 0.03864,
         "heat_capac": 0.85,
         "thickness_default": 0.12,
         "thickness_list": [],
@@ -7853,30 +7826,21 @@
         "thickness_list": [],
         "solar_absorp": 0.5
     },
-    "53786592-41ed-54f5-8a0e-9977d9da9c94": {
-        "name": "tabula_de_insulation_existing_DE_Ceiling_ReEx_06_01_AB_06",
-        "density": 60.0,
-        "thermal_conduc": 0.03864,
-        "heat_capac": 0.85,
-        "thickness_default": 0.12,
-        "thickness_list": [],
-        "solar_absorp": 0.5
-    },
-    "c37b6dc6-d272-5afc-9984-446cc6e8a153": {
-        "name": "tabula_de_insulation_existing_DE_Ceiling_ReEx_04_02_MFH_04",
-        "density": 60.0,
-        "thermal_conduc": 0.03965,
-        "heat_capac": 0.85,
-        "thickness_default": 0.12,
-        "thickness_list": [],
-        "solar_absorp": 0.5
-    },
     "901a1cfc-08d5-5a10-9fd0-ec3ea1d2bdfc": {
         "name": "tabula_de_insulation_existing_DE_Floor_ReEx_07_01",
         "density": 20.0,
         "thermal_conduc": 0.05,
         "heat_capac": 0.84,
         "thickness_default": 0.12,
+        "thickness_list": [],
+        "solar_absorp": 0.5
+    },
+    "59c97cee-8537-58ea-a998-e0e99f37b892": {
+        "name": "tabula_de_hlz_ab_800_lm_din4108_1981",
+        "density": 800.0,
+        "thermal_conduc": 0.33,
+        "heat_capac": 1.0,
+        "thickness_default": 0.365,
         "thickness_list": [],
         "solar_absorp": 0.5
     },
@@ -7892,9 +7856,18 @@
     "c1830d0a-91b1-50f3-ab38-879fe88c128a": {
         "name": "tabula_de_insulation_existing_DE_Floor_ReEx_08_01",
         "density": 20.0,
-        "thermal_conduc": 0.05,
+        "thermal_conduc": 0.04936,
         "heat_capac": 0.84,
         "thickness_default": 0.12,
+        "thickness_list": [],
+        "solar_absorp": 0.5
+    },
+    "f54ad1b2-5b66-5825-b956-8849529ff41a": {
+        "name": "tabula_de_hlz_w_700_lm_din4108_1981",
+        "density": 700.0,
+        "thermal_conduc": 0.24,
+        "heat_capac": 1.0,
+        "thickness_default": 0.365,
         "thickness_list": [],
         "solar_absorp": 0.5
     },
@@ -7937,7 +7910,7 @@
     "71ae77cb-56e9-5f85-b1f2-3ccd2e2d607d": {
         "name": "tabula_de_insulation_existing_DE_Roof_ReEx_06_02",
         "density": 39.5,
-        "thermal_conduc": 0.0362,
+        "thermal_conduc": 0.03665,
         "heat_capac": 1.45,
         "thickness_default": 0.01,
         "thickness_list": [],
@@ -8039,6 +8012,15 @@
         "thermal_conduc": 0.04563,
         "heat_capac": 1.545,
         "thickness_default": 0.3,
+        "thickness_list": [],
+        "solar_absorp": 0.5
+    },
+    "aa1cf9e5-2b28-5701-bee3-052732ba6b77": {
+        "name": "tabula_de_insulation_wls_032",
+        "density": 39.5,
+        "thermal_conduc": 0.032,
+        "heat_capac": 1.45,
+        "thickness_default": 0.1,
         "thickness_list": [],
         "solar_absorp": 0.5
     },

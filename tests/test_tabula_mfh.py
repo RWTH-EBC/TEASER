@@ -1,4 +1,6 @@
 
+import pytest
+
 from teaser.project import Project
 prj = Project(False)
 
@@ -1526,10 +1528,11 @@ class Test_tabula_mfh(object):
                  * prj.buildings[-1].thermal_zones[-1].outer_walls[-1].area),
             1) == round((1 / (1 / 0.14 - 0.17)), 1)
 
-        assert round(
-            1 / (prj.buildings[-1].thermal_zones[-1].ground_floors[-1].r_conduc
-                 * prj.buildings[-1].thermal_zones[-1].ground_floors[-1].area),
-            1) == round((1 / (1 / 0.17 - 0.34)), 1)
+        # The underside measure retains the existing insulation above the slab.
+        floor = prj.buildings[-1].thermal_zones[-1].ground_floors[-1]
+        assert 1 / (0.34 + floor.r_conduc * floor.area) == pytest.approx(
+            0.1214, abs=0.0001
+        )
 
         assert round(
             1 / (prj.buildings[-1].thermal_zones[-1].windows[-1].r_conduc
@@ -1561,10 +1564,11 @@ class Test_tabula_mfh(object):
                  * prj.buildings[-1].thermal_zones[-1].outer_walls[-1].area),
             1) == round((1 / (1 / 0.14 - 0.17)), 1)
 
-        assert round(
-            1 / (prj.buildings[-1].thermal_zones[-1].ground_floors[-1].r_conduc
-                 * prj.buildings[-1].thermal_zones[-1].ground_floors[-1].area),
-            1) == round((1 / (1 / 0.17 - 0.34)), 1)
+        # The underside measure retains the existing insulation above the slab.
+        floor = prj.buildings[-1].thermal_zones[-1].ground_floors[-1]
+        assert 1 / (0.34 + floor.r_conduc * floor.area) == pytest.approx(
+            0.1127, abs=0.0001
+        )
 
         assert round(
             1 / (prj.buildings[-1].thermal_zones[-1].windows[-1].r_conduc

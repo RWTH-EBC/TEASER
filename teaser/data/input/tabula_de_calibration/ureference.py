@@ -30,6 +30,10 @@ slot of the same kind with the closest area.
 import glob
 import json
 import os
+from typing import Optional, TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from teaser.data.dataclass import DataClass
 
 INPUTDATA = os.path.join(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "inputdata"
@@ -177,7 +181,13 @@ def lookup_key(catalogue, element_type, year, construction_data):
     return None
 
 
-def archetype_areas(bldg_type, tabula_class, state, net_leased_area):
+def archetype_areas(
+    bldg_type: str,
+    tabula_class: str,
+    state: str,
+    net_leased_area: float,
+    area_data: Optional["DataClass"] = None,
+) -> dict:
     """Element areas of one generated TABULA DE archetype.
 
     Returns dict (element_type, variant) -> area, with variant "1" or "2"
@@ -186,6 +196,8 @@ def archetype_areas(bldg_type, tabula_class, state, net_leased_area):
     """
     import logging
 
+    from teaser.data.dataclass import DataClass
+    from teaser.data.utilities import ConstructionData, GeometryData, geometries
     from teaser.project import Project
 
     logger = logging.getLogger()
@@ -193,15 +205,18 @@ def archetype_areas(bldg_type, tabula_class, state, net_leased_area):
     logger.setLevel(logging.ERROR)
     try:
         prj = Project()
-        prj.add_residential(
-            construction_data=state,
-            geometry_data=GEOMETRY[bldg_type],
+        construction_data = ConstructionData(state)
+        prj.data = DataClass(construction_data) if area_data is None else area_data
+        archetype = geometries[GeometryData(GEOMETRY[bldg_type])](
+            prj,
+            construction_data=construction_data,
             name="calib",
             year_of_construction=class_year(tabula_class),
             number_of_floors=2,
             height_of_floors=3.0,
             net_leased_area=net_leased_area,
         )
+        archetype.generate_archetype()
     finally:
         logger.setLevel(level)
     zone = prj.buildings[-1].thermal_zones[0]
@@ -222,12 +237,19 @@ def class_year(tabula_class):
     return 2020 if year == 2100 else year
 
 
-def build_mapping(snapshot=None, catalogue=None):
+def build_mapping(
+    snapshot: Optional[dict] = None,
+    catalogue: Optional[dict] = None,
+    *,
+    area_data: Optional["DataClass"] = None,
+) -> list:
     """Map each archetype element group to its TABULA slot by area.
 
     Every archetype is generated with net_leased_area = TABULA reference
     area. Each TEASER element group (element type, variant _1/_2) is
     assigned to the TABULA slot of the same kind with the closest area.
+    Pass area_data to instantiate archetypes with a specific data binding
+    instead of the installed catalogue and materials.
 
     Returns a list of dicts with keys: bldg_type, tabula_class, state,
     variant_tabula, element_type, variant, key, area_teaser, slot,
@@ -246,7 +268,9 @@ def build_mapping(snapshot=None, catalogue=None):
             data = variants[tabula_variant]
             if areas is None:
                 # area factors are identical for all states
-                areas = archetype_areas(bldg_type, tabula_class, state, ref["a_c_ref"])
+                areas = archetype_areas(
+                    bldg_type, tabula_class, state, ref["a_c_ref"], area_data
+                )
             for (element_type, variant), area in sorted(areas.items()):
                 candidates = [
                     (abs(data["elements"][slot]["a"] - area), slot)
