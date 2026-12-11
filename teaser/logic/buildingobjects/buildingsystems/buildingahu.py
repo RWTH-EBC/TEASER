@@ -96,7 +96,7 @@ class BuildingAHU(object):
         Dynamic volume flow control: Max volume flow gain for further heating power
         (default = 1)
     gain_V_flow_Cool_Max: float
-        Dynamic volume flow control: Max volume flow gain for further heating power
+        Dynamic volume flow control: Max volume flow gain for further cooling power
         (default = 1)
     dT_SUP_Offset_Heat: float
         Dynamic supply temperature control: Base air supply temperature increase when in heating mode
