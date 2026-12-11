@@ -90,18 +90,32 @@ class ThermalZone(object):
         chosen. Default: 6004800 (noon of Mar 11 as published by Virginia Tech
         (https://www.builditsolar.com/Projects/Cooling/EarthTemperatures.htm)
         for a depth of 5 ft)
+    transfer_system_use_damped: bool
+        If True, the heat transfer of heater and cooler is damped with a PT1
+        using the transfer_system_k_damped_* and transfer_system_T_damped_*
+        parameters (AixLib: use_damTra). Default is False.
+    transfer_system_use_fra_rad: bool
+        If True, the heat transfer of heater and cooler is split into
+        radiative and convective parts using transfer_system_FraRadHea and
+        transfer_system_FraRadCoo (AixLib: use_fraRad). Default is False.
     transfer_system_k_damped_heat: float []
-        Gain for PT1 for damped heat transfer
-    transfer_system_T_damped_heat: float [h]
-        Time Constant for PT1 for damped heat transfer
+        Gain of the PT1 for damped heating transfer (AixLib: gainTraHea).
+        Default is 1.
+    transfer_system_T_damped_heat: float [s]
+        Time constant of the PT1 for damped heating transfer (AixLib:
+        tauTraHea). Default is 1.
     transfer_system_k_damped_cool: float []
-        Gain for PT1 for damped cool transfer
-    transfer_system_T_damped_cool: float [h]
-        Time Constant for PT1 for damped cool transfer
-    transfer_system_FraRadHea:
-        Fraction of heat transfer to radiation
-    transfer_system_FraRadCoo:
-        Fraction of cool transfer to radiation
+        Gain of the PT1 for damped cooling transfer (AixLib: gainTraCoo).
+        Default is 1.
+    transfer_system_T_damped_cool: float [s]
+        Time constant of the PT1 for damped cooling transfer (AixLib:
+        tauTraCoo). Default is 1.
+    transfer_system_FraRadHea: float []
+        Fraction of the heating transfer to radiation (AixLib: FraRadHea).
+        Default is 0.
+    transfer_system_FraRadCoo: float []
+        Fraction of the cooling transfer to radiation (AixLib: FraRadCoo).
+        Default is 0.
     density_air : float [kg/m3]
         average density of the air in the thermal zone
     heat_capac_air : float [J/K]
@@ -147,6 +161,8 @@ class ThermalZone(object):
         self._number_of_floors = None
         self._height_of_floors = None
         self.t_ground = 286.15
+        self._transfer_system_use_damped = False
+        self._transfer_system_use_fra_rad = False
         self._transfer_system_k_damped_heat = 1
         self._transfer_system_T_damped_heat = 1
         self._transfer_system_k_damped_cool = 1
@@ -1029,6 +1045,27 @@ class ThermalZone(object):
                 self._transfer_system_FraRadCoo = value
             except:
                 raise ValueError("Can't convert value to float")
+
+    @property
+    def transfer_system_use_damped(self):
+        return self._transfer_system_use_damped
+
+    @transfer_system_use_damped.setter
+    def transfer_system_use_damped(self, value):
+        if not isinstance(value, bool):
+            raise ValueError("transfer_system_use_damped must be a bool")
+        self._transfer_system_use_damped = value
+
+    @property
+    def transfer_system_use_fra_rad(self):
+        return self._transfer_system_use_fra_rad
+
+    @transfer_system_use_fra_rad.setter
+    def transfer_system_use_fra_rad(self, value):
+        if not isinstance(value, bool):
+            raise ValueError("transfer_system_use_fra_rad must be a bool")
+        self._transfer_system_use_fra_rad = value
+
     @property
     def t_ground(self):
         return self._t_ground

@@ -116,6 +116,8 @@ record ${zone.parent.name}_${zone.name} "${zone.parent.name}_${zone.name}"
     withIdealThresholds = ${get_true_false(zone.use_conditions.with_ideal_thresholds)},
     TThresholdHeater = ${zone.use_conditions.T_threshold_heating},
     TThresholdCooler = ${zone.use_conditions.T_threshold_cooling},
+    use_damTra = ${get_true_false(zone.transfer_system_use_damped)},
+    use_fraRad = ${get_true_false(zone.transfer_system_use_fra_rad)},
     gainTraHea = ${zone.transfer_system_k_damped_heat},
     tauTraHea = ${zone.transfer_system_T_damped_heat},
     gainTraCoo = ${zone.transfer_system_k_damped_cool},
