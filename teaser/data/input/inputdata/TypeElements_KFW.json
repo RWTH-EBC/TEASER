@@ -14,45 +14,45 @@
         "u_value_prescribed": 0.154,
         "layer": {
             "0": {
-                "thickness": 0.01,
+                "thickness": 0.0125,
                 "material": {
-                    "name": "exterior_plaster_1",
-                    "material_id": "c21ad9c5-8859-11ee-9a8d-e8b1fc95108b"
+                    "name": "plasterboard",
+                    "material_id": "27068cc0-3a43-11e7-bc9e-2cd444b2e704"
                 }
             },
             "1": {
-                "thickness": 0.04,
-                "material": {
-                    "name": "wood_fiber_insulation_board",
-                    "material_id": "c21bff4d-8859-11ee-8f1a-e8b1fc95108b"
-                }
-            },
-            "2": {
-                "thickness": 0.18,
-                "material": {
-                    "name": "cellulose",
-                    "material_id": "647ea59c-3a43-11e7-a118-2cd444b2e704"
-                }
-            },
-            "3": {
-                "thickness": 0.015,
-                "material": {
-                    "name": "OSB_3",
-                    "material_id": "c21ad9d1-8859-11ee-875c-e8b1fc95108b"
-                }
-            },
-            "4": {
                 "thickness": 0.06,
                 "material": {
                     "name": "installation_level",
                     "material_id": "c21ad9ca-8859-11ee-bbfa-e8b1fc95108b"
                 }
             },
-            "5": {
-                "thickness": 0.0125,
+            "2": {
+                "thickness": 0.015,
                 "material": {
-                    "name": "plasterboard",
-                    "material_id": "27068cc0-3a43-11e7-bc9e-2cd444b2e704"
+                    "name": "OSB_3",
+                    "material_id": "c21ad9d1-8859-11ee-875c-e8b1fc95108b"
+                }
+            },
+            "3": {
+                "thickness": 0.18,
+                "material": {
+                    "name": "cellulose",
+                    "material_id": "647ea59c-3a43-11e7-a118-2cd444b2e704"
+                }
+            },
+            "4": {
+                "thickness": 0.04,
+                "material": {
+                    "name": "wood_fiber_insulation_board",
+                    "material_id": "c21bff4d-8859-11ee-8f1a-e8b1fc95108b"
+                }
+            },
+            "5": {
+                "thickness": 0.01,
+                "material": {
+                    "name": "exterior_plaster_1",
+                    "material_id": "c21ad9c5-8859-11ee-9a8d-e8b1fc95108b"
                 }
             }
         }
@@ -70,17 +70,17 @@
         "u_value_prescribed": 0.1925,
         "layer": {
             "0": {
-                "thickness": 0.2,
+                "thickness": 0.01,
                 "material": {
-                    "name": "reinforced_concrete_2Percent",
-                    "material_id": "c21ad9d5-8859-11ee-875f-e8b1fc95108b"
+                    "name": "parquet",
+                    "material_id": "c21ad9d2-8859-11ee-bcb0-e8b1fc95108b"
                 }
             },
             "1": {
-                "thickness": 0.17,
+                "thickness": 0.05,
                 "material": {
-                    "name": "EPS_035",
-                    "material_id": "c21ad9c2-8859-11ee-af63-e8b1fc95108b"
+                    "name": "cement_screed",
+                    "material_id": "c21ad9c1-8859-11ee-ae80-e8b1fc95108b"
                 }
             },
             "2": {
@@ -91,17 +91,17 @@
                 }
             },
             "3": {
-                "thickness": 0.05,
+                "thickness": 0.17,
                 "material": {
-                    "name": "cement_screed",
-                    "material_id": "c21ad9c1-8859-11ee-ae80-e8b1fc95108b"
+                    "name": "EPS_035",
+                    "material_id": "c21ad9c2-8859-11ee-af63-e8b1fc95108b"
                 }
             },
             "4": {
-                "thickness": 0.01,
+                "thickness": 0.2,
                 "material": {
-                    "name": "parquet",
-                    "material_id": "c21ad9d2-8859-11ee-bcb0-e8b1fc95108b"
+                    "name": "reinforced_concrete_2Percent",
+                    "material_id": "c21ad9d5-8859-11ee-875f-e8b1fc95108b"
                 }
             }
         }
@@ -121,14 +121,14 @@
         "u_value_prescribed": 0.11,
         "layer": {
             "0": {
-                "thickness": 0.0005,
+                "thickness": 0.0125,
                 "material": {
-                    "name": "underlayment_membrane",
-                    "material_id": "c21ad9db-8859-11ee-b410-e8b1fc95108b"
+                    "name": "plasterboard",
+                    "material_id": "27068cc0-3a43-11e7-bc9e-2cd444b2e704"
                 }
             },
             "1": {
-                "thickness": 0.33,
+                "thickness": 0.03,
                 "material": {
                     "name": "mineral_wool_WLG035",
                     "material_id": "c21ad9d0-8859-11ee-849e-e8b1fc95108b"
@@ -142,17 +142,17 @@
                 }
             },
             "3": {
-                "thickness": 0.03,
+                "thickness": 0.33,
                 "material": {
                     "name": "mineral_wool_WLG035",
                     "material_id": "c21ad9d0-8859-11ee-849e-e8b1fc95108b"
                 }
             },
             "4": {
-                "thickness": 0.0125,
+                "thickness": 0.0005,
                 "material": {
-                    "name": "plasterboard",
-                    "material_id": "27068cc0-3a43-11e7-bc9e-2cd444b2e704"
+                    "name": "underlayment_membrane",
+                    "material_id": "c21ad9db-8859-11ee-b410-e8b1fc95108b"
                 }
             }
         }
@@ -300,10 +300,10 @@
         "u_value": 0.53,
         "layer": {
             "0": {
-                "thickness": 0.16,
+                "thickness": 0.04,
                 "material": {
-                    "name": "concrete_CEM_II_BS325R_wz05",
-                    "material_id": "253f8030-3a43-11e7-8735-2cd444b2e704"
+                    "name": "cement_floating_screed_2_bottom",
+                    "material_id": "6755e6e6-3a43-11e7-adad-2cd444b2e704"
                 }
             },
             "1": {
@@ -314,10 +314,10 @@
                 }
             },
             "2": {
-                "thickness": 0.04,
+                "thickness": 0.16,
                 "material": {
-                    "name": "cement_floating_screed_2_bottom",
-                    "material_id": "6755e6e6-3a43-11e7-adad-2cd444b2e704"
+                    "name": "concrete_CEM_II_BS325R_wz05",
+                    "material_id": "253f8030-3a43-11e7-8735-2cd444b2e704"
                 }
             }
         }
@@ -337,24 +337,24 @@
         "u_value_prescribed": 0.196,
         "layer": {
             "0": {
-                "thickness": 0.02,
+                "thickness": 0.0125,
                 "material": {
-                    "name": "exterior_plaster_087",
-                    "material_id": "c21ad9c4-8859-11ee-a3a7-e8b1fc95108b"
+                    "name": "gypsum_fiberboard",
+                    "material_id": "c21ad9c8-8859-11ee-b4ec-e8b1fc95108b"
                 }
             },
             "1": {
-                "thickness": 0.06,
+                "thickness": 0.015,
                 "material": {
-                    "name": "wood_fiber_insulation_board",
-                    "material_id": "c21bff4d-8859-11ee-8f1a-e8b1fc95108b"
+                    "name": "fire_protection_board_GKF",
+                    "material_id": "c21ad9c7-8859-11ee-bf95-e8b1fc95108b"
                 }
             },
             "2": {
-                "thickness": 0.12,
+                "thickness": 0.04,
                 "material": {
-                    "name": "cellulose",
-                    "material_id": "647ea59c-3a43-11e7-a118-2cd444b2e704"
+                    "name": "insulated_installation_level",
+                    "material_id": "c21ad9cb-8859-11ee-a39c-e8b1fc95108b"
                 }
             },
             "3": {
@@ -365,24 +365,24 @@
                 }
             },
             "4": {
-                "thickness": 0.04,
+                "thickness": 0.12,
                 "material": {
-                    "name": "insulated_installation_level",
-                    "material_id": "c21ad9cb-8859-11ee-a39c-e8b1fc95108b"
+                    "name": "cellulose",
+                    "material_id": "647ea59c-3a43-11e7-a118-2cd444b2e704"
                 }
             },
             "5": {
-                "thickness": 0.015,
+                "thickness": 0.06,
                 "material": {
-                    "name": "fire_protection_board_GKF",
-                    "material_id": "c21ad9c7-8859-11ee-bf95-e8b1fc95108b"
+                    "name": "wood_fiber_insulation_board",
+                    "material_id": "c21bff4d-8859-11ee-8f1a-e8b1fc95108b"
                 }
             },
             "6": {
-                "thickness": 0.0125,
+                "thickness": 0.02,
                 "material": {
-                    "name": "gypsum_fiberboard",
-                    "material_id": "c21ad9c8-8859-11ee-b4ec-e8b1fc95108b"
+                    "name": "exterior_plaster_087",
+                    "material_id": "c21ad9c4-8859-11ee-a3a7-e8b1fc95108b"
                 }
             }
         }
@@ -400,17 +400,17 @@
         "u_value_prescribed": 0.245,
         "layer": {
             "0": {
-                "thickness": 0.2,
+                "thickness": 0.01,
                 "material": {
-                    "name": "reinforced_concrete_2Percent",
-                    "material_id": "c21ad9d5-8859-11ee-875f-e8b1fc95108b"
+                    "name": "parquet",
+                    "material_id": "c21ad9d2-8859-11ee-bcb0-e8b1fc95108b"
                 }
             },
             "1": {
-                "thickness": 0.13,
+                "thickness": 0.05,
                 "material": {
-                    "name": "EPS_035",
-                    "material_id": "c21ad9c2-8859-11ee-af63-e8b1fc95108b"
+                    "name": "cement_screed",
+                    "material_id": "c21ad9c1-8859-11ee-ae80-e8b1fc95108b"
                 }
             },
             "2": {
@@ -421,17 +421,17 @@
                 }
             },
             "3": {
-                "thickness": 0.05,
+                "thickness": 0.13,
                 "material": {
-                    "name": "cement_screed",
-                    "material_id": "c21ad9c1-8859-11ee-ae80-e8b1fc95108b"
+                    "name": "EPS_035",
+                    "material_id": "c21ad9c2-8859-11ee-af63-e8b1fc95108b"
                 }
             },
             "4": {
-                "thickness": 0.01,
+                "thickness": 0.2,
                 "material": {
-                    "name": "parquet",
-                    "material_id": "c21ad9d2-8859-11ee-bcb0-e8b1fc95108b"
+                    "name": "reinforced_concrete_2Percent",
+                    "material_id": "c21ad9d5-8859-11ee-875f-e8b1fc95108b"
                 }
             }
         }
@@ -451,14 +451,14 @@
         "u_value_prescribed": 0.14,
         "layer": {
             "0": {
-                "thickness": 0.0005,
+                "thickness": 0.0125,
                 "material": {
-                    "name": "underlayment_membrane",
-                    "material_id": "c21ad9db-8859-11ee-b410-e8b1fc95108b"
+                    "name": "plasterboard",
+                    "material_id": "27068cc0-3a43-11e7-bc9e-2cd444b2e704"
                 }
             },
             "1": {
-                "thickness": 0.25,
+                "thickness": 0.03,
                 "material": {
                     "name": "mineral_wool_WLG035",
                     "material_id": "c21ad9d0-8859-11ee-849e-e8b1fc95108b"
@@ -472,17 +472,17 @@
                 }
             },
             "3": {
-                "thickness": 0.03,
+                "thickness": 0.25,
                 "material": {
                     "name": "mineral_wool_WLG035",
                     "material_id": "c21ad9d0-8859-11ee-849e-e8b1fc95108b"
                 }
             },
             "4": {
-                "thickness": 0.0125,
+                "thickness": 0.0005,
                 "material": {
-                    "name": "plasterboard",
-                    "material_id": "27068cc0-3a43-11e7-bc9e-2cd444b2e704"
+                    "name": "underlayment_membrane",
+                    "material_id": "c21ad9db-8859-11ee-b410-e8b1fc95108b"
                 }
             }
         }
@@ -604,10 +604,10 @@
         "u_value": 0.53,
         "layer": {
             "0": {
-                "thickness": 0.16,
+                "thickness": 0.04,
                 "material": {
-                    "name": "concrete_CEM_II_BS325R_wz05",
-                    "material_id": "253f8030-3a43-11e7-8735-2cd444b2e704"
+                    "name": "cement_floating_screed_2_bottom",
+                    "material_id": "6755e6e6-3a43-11e7-adad-2cd444b2e704"
                 }
             },
             "1": {
@@ -618,10 +618,10 @@
                 }
             },
             "2": {
-                "thickness": 0.04,
+                "thickness": 0.16,
                 "material": {
-                    "name": "cement_floating_screed_2_bottom",
-                    "material_id": "6755e6e6-3a43-11e7-adad-2cd444b2e704"
+                    "name": "concrete_CEM_II_BS325R_wz05",
+                    "material_id": "253f8030-3a43-11e7-8735-2cd444b2e704"
                 }
             }
         }
@@ -641,10 +641,10 @@
         "u_value_prescribed": 0.238,
         "layer": {
             "0": {
-                "thickness": 0.02,
+                "thickness": 0.015,
                 "material": {
-                    "name": "lime_cement_plaster",
-                    "material_id": "2edbe06e-3a43-11e7-a83d-2cd444b2e704"
+                    "name": "lime_gypsum_plaster",
+                    "material_id": "c21ad9ce-8859-11ee-924d-e8b1fc95108b"
                 }
             },
             "1": {
@@ -655,10 +655,10 @@
                 }
             },
             "2": {
-                "thickness": 0.015,
+                "thickness": 0.02,
                 "material": {
-                    "name": "lime_gypsum_plaster",
-                    "material_id": "c21ad9ce-8859-11ee-924d-e8b1fc95108b"
+                    "name": "lime_cement_plaster",
+                    "material_id": "2edbe06e-3a43-11e7-a83d-2cd444b2e704"
                 }
             }
         }
@@ -676,17 +676,17 @@
         "u_value_prescribed": 0.2975,
         "layer": {
             "0": {
-                "thickness": 0.2,
+                "thickness": 0.01,
                 "material": {
-                    "name": "reinforced_concrete_2Percent",
-                    "material_id": "c21ad9d5-8859-11ee-875f-e8b1fc95108b"
+                    "name": "parquet",
+                    "material_id": "c21ad9d2-8859-11ee-bcb0-e8b1fc95108b"
                 }
             },
             "1": {
-                "thickness": 0.1,
+                "thickness": 0.05,
                 "material": {
-                    "name": "EPS_035",
-                    "material_id": "c21ad9c2-8859-11ee-af63-e8b1fc95108b"
+                    "name": "cement_screed",
+                    "material_id": "c21ad9c1-8859-11ee-ae80-e8b1fc95108b"
                 }
             },
             "2": {
@@ -697,17 +697,17 @@
                 }
             },
             "3": {
-                "thickness": 0.05,
+                "thickness": 0.1,
                 "material": {
-                    "name": "cement_screed",
-                    "material_id": "c21ad9c1-8859-11ee-ae80-e8b1fc95108b"
+                    "name": "EPS_035",
+                    "material_id": "c21ad9c2-8859-11ee-af63-e8b1fc95108b"
                 }
             },
             "4": {
-                "thickness": 0.01,
+                "thickness": 0.2,
                 "material": {
-                    "name": "parquet",
-                    "material_id": "c21ad9d2-8859-11ee-bcb0-e8b1fc95108b"
+                    "name": "reinforced_concrete_2Percent",
+                    "material_id": "c21ad9d5-8859-11ee-875f-e8b1fc95108b"
                 }
             }
         }
@@ -727,14 +727,14 @@
         "u_value_prescribed": 0.17,
         "layer": {
             "0": {
-                "thickness": 0.0005,
+                "thickness": 0.0125,
                 "material": {
-                    "name": "underlayment_membrane",
-                    "material_id": "c21ad9db-8859-11ee-b410-e8b1fc95108b"
+                    "name": "plasterboard",
+                    "material_id": "27068cc0-3a43-11e7-bc9e-2cd444b2e704"
                 }
             },
             "1": {
-                "thickness": 0.2,
+                "thickness": 0.03,
                 "material": {
                     "name": "mineral_wool_WLG035",
                     "material_id": "c21ad9d0-8859-11ee-849e-e8b1fc95108b"
@@ -748,17 +748,17 @@
                 }
             },
             "3": {
-                "thickness": 0.03,
+                "thickness": 0.2,
                 "material": {
                     "name": "mineral_wool_WLG035",
                     "material_id": "c21ad9d0-8859-11ee-849e-e8b1fc95108b"
                 }
             },
             "4": {
-                "thickness": 0.0125,
+                "thickness": 0.0005,
                 "material": {
-                    "name": "plasterboard",
-                    "material_id": "27068cc0-3a43-11e7-bc9e-2cd444b2e704"
+                    "name": "underlayment_membrane",
+                    "material_id": "c21ad9db-8859-11ee-b410-e8b1fc95108b"
                 }
             }
         }
@@ -880,10 +880,10 @@
         "u_value": 0.53,
         "layer": {
             "0": {
-                "thickness": 0.16,
+                "thickness": 0.04,
                 "material": {
-                    "name": "concrete_CEM_II_BS325R_wz05",
-                    "material_id": "253f8030-3a43-11e7-8735-2cd444b2e704"
+                    "name": "cement_floating_screed_2_bottom",
+                    "material_id": "6755e6e6-3a43-11e7-adad-2cd444b2e704"
                 }
             },
             "1": {
@@ -894,10 +894,10 @@
                 }
             },
             "2": {
-                "thickness": 0.04,
+                "thickness": 0.16,
                 "material": {
-                    "name": "cement_floating_screed_2_bottom",
-                    "material_id": "6755e6e6-3a43-11e7-adad-2cd444b2e704"
+                    "name": "concrete_CEM_II_BS325R_wz05",
+                    "material_id": "253f8030-3a43-11e7-8735-2cd444b2e704"
                 }
             }
         }
@@ -917,10 +917,10 @@
         "u_value_prescribed": 0.28,
         "layer": {
             "0": {
-                "thickness": 0.02,
+                "thickness": 0.015,
                 "material": {
-                    "name": "lime_cement_plaster",
-                    "material_id": "2edbe06e-3a43-11e7-a83d-2cd444b2e704"
+                    "name": "lime_gypsum_plaster",
+                    "material_id": "c21ad9ce-8859-11ee-924d-e8b1fc95108b"
                 }
             },
             "1": {
@@ -931,10 +931,10 @@
                 }
             },
             "2": {
-                "thickness": 0.015,
+                "thickness": 0.02,
                 "material": {
-                    "name": "lime_gypsum_plaster",
-                    "material_id": "c21ad9ce-8859-11ee-924d-e8b1fc95108b"
+                    "name": "lime_cement_plaster",
+                    "material_id": "2edbe06e-3a43-11e7-a83d-2cd444b2e704"
                 }
             }
         }
@@ -952,17 +952,17 @@
         "u_value_prescribed": 0.35,
         "layer": {
             "0": {
-                "thickness": 0.2,
+                "thickness": 0.01,
                 "material": {
-                    "name": "reinforced_concrete_2Percent",
-                    "material_id": "c21ad9d5-8859-11ee-875f-e8b1fc95108b"
+                    "name": "parquet",
+                    "material_id": "c21ad9d2-8859-11ee-bcb0-e8b1fc95108b"
                 }
             },
             "1": {
-                "thickness": 0.08,
+                "thickness": 0.05,
                 "material": {
-                    "name": "EPS_035",
-                    "material_id": "c21ad9c2-8859-11ee-af63-e8b1fc95108b"
+                    "name": "cement_screed",
+                    "material_id": "c21ad9c1-8859-11ee-ae80-e8b1fc95108b"
                 }
             },
             "2": {
@@ -973,17 +973,17 @@
                 }
             },
             "3": {
-                "thickness": 0.05,
+                "thickness": 0.08,
                 "material": {
-                    "name": "cement_screed",
-                    "material_id": "c21ad9c1-8859-11ee-ae80-e8b1fc95108b"
+                    "name": "EPS_035",
+                    "material_id": "c21ad9c2-8859-11ee-af63-e8b1fc95108b"
                 }
             },
             "4": {
-                "thickness": 0.01,
+                "thickness": 0.2,
                 "material": {
-                    "name": "parquet",
-                    "material_id": "c21ad9d2-8859-11ee-bcb0-e8b1fc95108b"
+                    "name": "reinforced_concrete_2Percent",
+                    "material_id": "c21ad9d5-8859-11ee-875f-e8b1fc95108b"
                 }
             }
         }
@@ -1003,31 +1003,31 @@
         "u_value_prescribed": 0.2,
         "layer": {
             "0": {
-                "thickness": 0.035,
+                "thickness": 0.021,
                 "material": {
-                    "name": "subroof_panel",
-                    "material_id": "c21ad9da-8859-11ee-98f8-e8b1fc95108b"
+                    "name": "spruce",
+                    "material_id": "c21ad9d8-8859-11ee-8f48-e8b1fc95108b"
                 }
             },
             "1": {
-                "thickness": 0.18,
-                "material": {
-                    "name": "wood_fiber_insulation_board",
-                    "material_id": "c21bff4d-8859-11ee-8f1a-e8b1fc95108b"
-                }
-            },
-            "2": {
                 "thickness": 0.0005,
                 "material": {
                     "name": "air_barrier_membrane",
                     "material_id": "c21ad9be-8859-11ee-b1c9-e8b1fc95108b"
                 }
             },
-            "3": {
-                "thickness": 0.021,
+            "2": {
+                "thickness": 0.18,
                 "material": {
-                    "name": "spruce",
-                    "material_id": "c21ad9d8-8859-11ee-8f48-e8b1fc95108b"
+                    "name": "wood_fiber_insulation_board",
+                    "material_id": "c21bff4d-8859-11ee-8f1a-e8b1fc95108b"
+                }
+            },
+            "3": {
+                "thickness": 0.035,
+                "material": {
+                    "name": "subroof_panel",
+                    "material_id": "c21ad9da-8859-11ee-98f8-e8b1fc95108b"
                 }
             }
         }
@@ -1149,10 +1149,10 @@
         "u_value": 0.53,
         "layer": {
             "0": {
-                "thickness": 0.16,
+                "thickness": 0.04,
                 "material": {
-                    "name": "concrete_CEM_II_BS325R_wz05",
-                    "material_id": "253f8030-3a43-11e7-8735-2cd444b2e704"
+                    "name": "cement_floating_screed_2_bottom",
+                    "material_id": "6755e6e6-3a43-11e7-adad-2cd444b2e704"
                 }
             },
             "1": {
@@ -1163,10 +1163,10 @@
                 }
             },
             "2": {
-                "thickness": 0.04,
+                "thickness": 0.16,
                 "material": {
-                    "name": "cement_floating_screed_2_bottom",
-                    "material_id": "6755e6e6-3a43-11e7-adad-2cd444b2e704"
+                    "name": "concrete_CEM_II_BS325R_wz05",
+                    "material_id": "253f8030-3a43-11e7-8735-2cd444b2e704"
                 }
             }
         }
@@ -1186,10 +1186,10 @@
         "u_value_prescribed": 0.322,
         "layer": {
             "0": {
-                "thickness": 0.02,
+                "thickness": 0.015,
                 "material": {
-                    "name": "lime_cement_plaster",
-                    "material_id": "2edbe06e-3a43-11e7-a83d-2cd444b2e704"
+                    "name": "lime_gypsum_plaster",
+                    "material_id": "c21ad9ce-8859-11ee-924d-e8b1fc95108b"
                 }
             },
             "1": {
@@ -1200,10 +1200,10 @@
                 }
             },
             "2": {
-                "thickness": 0.015,
+                "thickness": 0.02,
                 "material": {
-                    "name": "lime_gypsum_plaster",
-                    "material_id": "c21ad9ce-8859-11ee-924d-e8b1fc95108b"
+                    "name": "lime_cement_plaster",
+                    "material_id": "2edbe06e-3a43-11e7-a83d-2cd444b2e704"
                 }
             }
         }
@@ -1221,17 +1221,17 @@
         "u_value_prescribed": 0.4025,
         "layer": {
             "0": {
-                "thickness": 0.2,
+                "thickness": 0.01,
                 "material": {
-                    "name": "reinforced_concrete_2Percent",
-                    "material_id": "c21ad9d5-8859-11ee-875f-e8b1fc95108b"
+                    "name": "parquet",
+                    "material_id": "c21ad9d2-8859-11ee-bcb0-e8b1fc95108b"
                 }
             },
             "1": {
-                "thickness": 0.07,
+                "thickness": 0.05,
                 "material": {
-                    "name": "EPS_035",
-                    "material_id": "c21ad9c2-8859-11ee-af63-e8b1fc95108b"
+                    "name": "cement_screed",
+                    "material_id": "c21ad9c1-8859-11ee-ae80-e8b1fc95108b"
                 }
             },
             "2": {
@@ -1242,17 +1242,17 @@
                 }
             },
             "3": {
-                "thickness": 0.05,
+                "thickness": 0.07,
                 "material": {
-                    "name": "cement_screed",
-                    "material_id": "c21ad9c1-8859-11ee-ae80-e8b1fc95108b"
+                    "name": "EPS_035",
+                    "material_id": "c21ad9c2-8859-11ee-af63-e8b1fc95108b"
                 }
             },
             "4": {
-                "thickness": 0.01,
+                "thickness": 0.2,
                 "material": {
-                    "name": "parquet",
-                    "material_id": "c21ad9d2-8859-11ee-bcb0-e8b1fc95108b"
+                    "name": "reinforced_concrete_2Percent",
+                    "material_id": "c21ad9d5-8859-11ee-875f-e8b1fc95108b"
                 }
             }
         }
@@ -1272,31 +1272,31 @@
         "u_value_prescribed": 0.23,
         "layer": {
             "0": {
-                "thickness": 0.035,
+                "thickness": 0.021,
                 "material": {
-                    "name": "subroof_panel",
-                    "material_id": "c21ad9da-8859-11ee-98f8-e8b1fc95108b"
+                    "name": "spruce",
+                    "material_id": "c21ad9d8-8859-11ee-8f48-e8b1fc95108b"
                 }
             },
             "1": {
-                "thickness": 0.15,
-                "material": {
-                    "name": "wood_fiber_insulation_board",
-                    "material_id": "c21bff4d-8859-11ee-8f1a-e8b1fc95108b"
-                }
-            },
-            "2": {
                 "thickness": 0.0005,
                 "material": {
                     "name": "air_barrier_membrane",
                     "material_id": "c21ad9be-8859-11ee-b1c9-e8b1fc95108b"
                 }
             },
-            "3": {
-                "thickness": 0.021,
+            "2": {
+                "thickness": 0.15,
                 "material": {
-                    "name": "spruce",
-                    "material_id": "c21ad9d8-8859-11ee-8f48-e8b1fc95108b"
+                    "name": "wood_fiber_insulation_board",
+                    "material_id": "c21bff4d-8859-11ee-8f1a-e8b1fc95108b"
+                }
+            },
+            "3": {
+                "thickness": 0.035,
+                "material": {
+                    "name": "subroof_panel",
+                    "material_id": "c21ad9da-8859-11ee-98f8-e8b1fc95108b"
                 }
             }
         }
@@ -1418,10 +1418,10 @@
         "u_value": 0.53,
         "layer": {
             "0": {
-                "thickness": 0.16,
+                "thickness": 0.04,
                 "material": {
-                    "name": "concrete_CEM_II_BS325R_wz05",
-                    "material_id": "253f8030-3a43-11e7-8735-2cd444b2e704"
+                    "name": "cement_floating_screed_2_bottom",
+                    "material_id": "6755e6e6-3a43-11e7-adad-2cd444b2e704"
                 }
             },
             "1": {
@@ -1432,10 +1432,10 @@
                 }
             },
             "2": {
-                "thickness": 0.04,
+                "thickness": 0.16,
                 "material": {
-                    "name": "cement_floating_screed_2_bottom",
-                    "material_id": "6755e6e6-3a43-11e7-adad-2cd444b2e704"
+                    "name": "concrete_CEM_II_BS325R_wz05",
+                    "material_id": "253f8030-3a43-11e7-8735-2cd444b2e704"
                 }
             }
         }
